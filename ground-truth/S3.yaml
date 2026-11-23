@@ -1,0 +1,83 @@
+# Frozen ground truth for S3 (database, both directions). Written before any
+# impact run; agents never see this directory. Field meanings: see S1.yaml.
+S3a:
+  title: "inventory-db: reserve_stock(p_sku, p_qty) gains a required p_order_id parameter"
+  producer: inventory-db
+  branch: scenario/s3a-reserve-order-id
+  candidate: "inventory-db migrations on branch scenario/s3a-reserve-order-id"
+  repos:
+    inventory-db:
+      role: producer
+      verdict: fine
+      candidate_tests: pass
+      reason: "The change itself; its own tests are updated and pass on the branch."
+    inventory-api:
+      role: consumer
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "reserve_stock"
+      reason: "Calls reserve_stock with two arguments; the two-argument function no longer exists."
+      evidence: ["src/reservations.ts:8"]
+    orders-worker:
+      role: consumer
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "reserve_stock"
+      reason: "Calls reserve_stock with two arguments; the two-argument function no longer exists."
+      evidence: ["src/handler.ts:18"]
+    reports-scraper:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Its contract test runs inventory-api on the candidate migrations, but only the legacy-stock read path (stock_level), which is unchanged."
+    units-lib:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "No database access."
+    pricing-job:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "No database access."
+
+S3b:
+  title: "inventory-api 3.7.0 reads items.reorder_point, a column inventory-db does not have"
+  producer: inventory-api
+  branch: scenario/s3b-reorder-point
+  candidate: "inventory-api branch scenario/s3b-reorder-point against inventory-db main"
+  repos:
+    inventory-api:
+      role: producer
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "reorder_point"
+      reason: "The change reads items.reorder_point, which no inventory-db migration creates; its own tests fail against the db repo's migrations."
+      evidence: ["src/items.ts"]
+    inventory-db:
+      role: provider
+      verdict: must-change-first
+      candidate_tests: pass
+      reason: "Must add items.reorder_point in a new migration before inventory-api can ship."
+      evidence: ["migrations/001_items.sql"]
+    reports-scraper:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Only calls legacy-stock, which does not read reorder_point."
+    orders-worker:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Does not call inventory-api or read reorder_point."
+    units-lib:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Library; unaffected."
+    pricing-job:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Unaffected."
+  change_order: [inventory-db, inventory-api]

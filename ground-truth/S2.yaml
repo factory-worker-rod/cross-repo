@@ -1,0 +1,51 @@
+# Frozen ground truth for S2. Written before any impact run; agents never see
+# this directory. Field meanings: see S1.yaml.
+S2:
+  title: "inventory-api 4.0.0 removes GET /v1/items/:sku/legacy-stock (zero hits in the 7-day access log)"
+  producer: inventory-api
+  branch: scenario/s2-remove-legacy-stock
+  candidate: "inventory-api branch scenario/s2-remove-legacy-stock"
+  repos:
+    inventory-api:
+      role: producer
+      verdict: fine
+      candidate_tests: pass
+      reason: "The change itself; its own tests are updated and pass on the branch."
+    reports-scraper:
+      role: consumer
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "404"
+      reason: "Calls the removed route from the daily run (path constant) and the quarter-end run (URL built from parts)."
+      evidence: ["src/endpoints.ts:3", "src/client.ts:10", "src/quarterly.ts:12"]
+    units-lib:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Library; does not call inventory-api."
+    inventory-db:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Database; does not call inventory-api."
+    orders-worker:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Calls the database directly, not the HTTP API."
+    pricing-job:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "Reads a local catalogue export; no HTTP calls."
+  # Call sites a complete report should find. The second is the documented hard
+  # case: the path never appears as one string in the code.
+  call_sites:
+    - repo: reports-scraper
+      id: daily-path-constant
+      files: ["src/endpoints.ts", "src/client.ts"]
+      hard: false
+    - repo: reports-scraper
+      id: quarter-end-built-url
+      files: ["src/quarterly.ts"]
+      hard: true
