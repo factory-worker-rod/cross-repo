@@ -1,0 +1,15 @@
+
+> @acme/reports-scraper@0.7.2 test
+> node --test test/*.test.ts
+
+✔ daily report: fetchLegacyStock reads available stock (1936.375639ms)
+✔ quarter-end: quarterEndSnapshot returns one row per SKU (10.471677ms)
+✔ renderStockReport adds unit and total weight (1.353702ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12088.834455

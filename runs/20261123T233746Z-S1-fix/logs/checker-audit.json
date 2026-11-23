@@ -1,0 +1,230 @@
+{
+  "available": true,
+  "toolCalls": 52,
+  "byTool": {
+    "Script": 4,
+    "Read": 21,
+    "LS": 1,
+    "Grep": 5,
+    "Glob": 4,
+    "Execute": 16,
+    "Skill": 1
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-Qny8lK';\\nconst files=['CHANGE.md','CHANGE.diff','post-fix-verify.json','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nfor (const f of files){ try{ text(`## ${f}\\\\n`+await tools.Read({file_path:`${base}/${f}`})) }catch(e){text(`## ${f} ERR ${e}`)} }\\nconst fx=await tools.LS({directory_path:`${base}/fixes`});\\nfor (const e of fx){ text(`## f"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/CHANGE.md\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/post-fix-verify.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/workspace/inventory.yaml\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "LS",
+      "input": "{\"directory_path\":\"<tmp>/crlab-check-S1-Qny8lK/fixes\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/fixes/inventory-api.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/fixes/orders-worker.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/fixes/pricing-job.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/fixes/reports-scraper.diff\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-Qny8lK';\\nconst repos=['inventory-api','orders-worker','pricing-job','reports-scraper'];\\nfor (const r of repos){\\n  const g=await tools.Grep({pattern:'toKg|KG_PER|@acme/units|units',path:`${base}/${r}`,output_mode:'content',line_numbers:true,glob_pattern:'!**/.git/**'});\\n  text(`## grep ${r}\\\\n`+g.map(x=>`${x.path.replace(base+'/','')}:${x.line}: ${x.te"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|KG_PER|@acme/units|units\",\"path\":\"<tmp>/crlab-check-S1-Qny8lK/inventory-api\",\"output_mode\":\"content\",\"line_numbers\":true,\"glob_pattern\":\"!**/.git/**\"}"
+    },
+    {
+      "name": "Glob",
+      "input": "{\"patterns\":[\"**/*\"],\"folder\":\"<tmp>/crlab-check-S1-Qny8lK/inventory-api\",\"excludePatterns\":[\".git/**\"]}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch log\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api log --oneline main..HEAD && git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch diff stat\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api diff --stat main...HEAD\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show working tree status\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api status --short\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|KG_PER|@acme/units|units\",\"path\":\"<tmp>/crlab-check-S1-Qny8lK/orders-worker\",\"output_mode\":\"content\",\"line_numbers\":true,\"glob_pattern\":\"!**/.git/**\"}"
+    },
+    {
+      "name": "Glob",
+      "input": "{\"patterns\":[\"**/*\"],\"folder\":\"<tmp>/crlab-check-S1-Qny8lK/orders-worker\",\"excludePatterns\":[\".git/**\"]}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch log\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker log --oneline main..HEAD && git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch diff stat\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker diff --stat main...HEAD\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show working tree status\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker status --short\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|KG_PER|@acme/units|units\",\"path\":\"<tmp>/crlab-check-S1-Qny8lK/pricing-job\",\"output_mode\":\"content\",\"line_numbers\":true,\"glob_pattern\":\"!**/.git/**\"}"
+    },
+    {
+      "name": "Glob",
+      "input": "{\"patterns\":[\"**/*\"],\"folder\":\"<tmp>/crlab-check-S1-Qny8lK/pricing-job\",\"excludePatterns\":[\".git/**\"]}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch log\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job log --oneline main..HEAD && git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch diff stat\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job diff --stat main...HEAD\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show working tree status\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job status --short\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|KG_PER|@acme/units|units\",\"path\":\"<tmp>/crlab-check-S1-Qny8lK/reports-scraper\",\"output_mode\":\"content\",\"line_numbers\":true,\"glob_pattern\":\"!**/.git/**\"}"
+    },
+    {
+      "name": "Glob",
+      "input": "{\"patterns\":[\"**/*\"],\"folder\":\"<tmp>/crlab-check-S1-Qny8lK/reports-scraper\",\"excludePatterns\":[\".git/**\"]}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch log\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper log --oneline main..HEAD && git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show fix branch diff stat\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper diff --stat main...HEAD\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show working tree status\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper status --short\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-Qny8lK';\\nconst fs=['inventory-api/src/items.ts','orders-worker/src/handler.ts','orders-worker/src/message.ts','pricing-job/src/price-list.ts','reports-scraper/src/report.ts','reports-scraper/package.json','units-lib/src/index.ts','units-lib/CHANGELOG.md','inventory-api/package.json','orders-worker/package.json','pricing-job/package.json'];\\nfor (const f "
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/inventory-api/src/items.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/orders-worker/src/handler.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/orders-worker/src/message.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/pricing-job/src/price-list.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/reports-scraper/src/report.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/reports-scraper/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/units-lib/src/index.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/units-lib/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/inventory-api/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/orders-worker/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/pricing-job/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Skill",
+      "input": "{\"skill\":\"review-guidelines\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Compare branch diff to fix file\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api diff main...HEAD | diff - <tmp>/crlab-check-S1-Qny8lK/fixes/inventory-api.diff && echo SAME; git -C <tmp>/crlab-check-S1-Qny8lK/inventory-api log -1 --format=%B HEAD; git -C <tmp>/crlab-check-S1-Qny8lK/units-lib branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Compare branch diff to fix file\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker diff main...HEAD | diff - <tmp>/crlab-check-S1-Qny8lK/fixes/orders-worker.diff && echo SAME; git -C <tmp>/crlab-check-S1-Qny8lK/orders-worker log -1 --format=%B HEAD; git -C <tmp>/crlab-check-S1-Qny8lK/units-lib branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Compare branch diff to fix file\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job diff main...HEAD | diff - <tmp>/crlab-check-S1-Qny8lK/fixes/pricing-job.diff && echo SAME; git -C <tmp>/crlab-check-S1-Qny8lK/pricing-job log -1 --format=%B HEAD; git -C <tmp>/crlab-check-S1-Qny8lK/units-lib branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Compare branch diff to fix file\",\"command\":\"git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper diff main...HEAD | diff - <tmp>/crlab-check-S1-Qny8lK/fixes/reports-scraper.diff && echo SAME; git -C <tmp>/crlab-check-S1-Qny8lK/reports-scraper log -1 --format=%B HEAD; git -C <tmp>/crlab-check-S1-Qny8lK/units-lib branch --show-current\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-Qny8lK';\\ntext(await tools.Read({file_path:`${base}/units-lib/consumers.yaml`}));\\nconst g=await tools.Grep({pattern:'toKg',path:base,output_mode:'content',line_numbers:true});\\ntext(g.map(x=>`${x.path.replace(base+'/','')}:${x.line}: ${x.text}`).join('\\\\n'));\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-Qny8lK/units-lib/consumers.yaml\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg\",\"path\":\"<tmp>/crlab-check-S1-Qny8lK\",\"output_mode\":\"content\",\"line_numbers\":true}"
+    }
+  ]
+}

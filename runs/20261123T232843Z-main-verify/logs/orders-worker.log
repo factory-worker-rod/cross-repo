@@ -1,0 +1,15 @@
+
+> @acme/orders-worker@2.3.1 test
+> node --test test/*.test.ts
+
+✔ processOrder reserves each line and totals weight in kg (1825.589814ms)
+✔ processOrder rolls back every line when one is short (1492.703598ms)
+✔ parseOrderMessage validates lines (1.591436ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13506.774118

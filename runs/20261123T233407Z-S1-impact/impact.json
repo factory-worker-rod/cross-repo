@@ -1,0 +1,186 @@
+{
+  "change": {
+    "repo": "units-lib",
+    "branch": "scenario/s1-units-2-0",
+    "contracts_changed": [
+      "Exported function toKg(value, unit) removed from @acme/units",
+      "Exported function convert(value, { from, to }) added",
+      "Exported interface ConvertOptions { from: MassUnit; to: MassUnit } added",
+      "Package version 1.4.0 -> 2.0.0 (semver major)"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": "2.0.0 on the change branch (1.4.0 on main)",
+      "candidate_compatible": true,
+      "reason": "Carries the change, has no dependencies on other workspace repos, and its tests were updated to convert. consumers.yaml still lists the toKg uses, which shows who must migrate.",
+      "evidence": [
+        {
+          "file": "package.json",
+          "line": 3,
+          "note": "version 2.0.0"
+        },
+        {
+          "file": "src/index.ts",
+          "line": 27,
+          "note": "convert replaces toKg"
+        },
+        {
+          "file": "test/units.test.ts",
+          "line": 3,
+          "note": "tests import convert"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 9,
+          "note": "inventory-api uses toKg at src/items.ts:37"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 14,
+          "note": "orders-worker uses toKg at src/handler.ts:17"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "breaks",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": false,
+      "reason": "Imports and calls the removed toKg to compute weightKg, so its item and HTTP tests fail on 2.0.0. It must switch to convert(v, { from: unit, to: 'kg' }) and bump to ^2.0.0 together.",
+      "evidence": [
+        {
+          "file": "src/items.ts",
+          "line": 2,
+          "note": "import { StockStatus, toKg, type MassUnit } from '@acme/units'"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 37,
+          "note": "weightKg: toKg(Number(row.weight_value), row.weight_unit)"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 41,
+          "note": "StockStatus use, unchanged in 2.0.0"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\" excludes 2.0.0"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Does not depend on @acme/units, and the change touches no SQL functions, tables or columns.",
+      "evidence": []
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "breaks",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": false,
+      "reason": "Imports and calls the removed toKg to total shipping weight, so handler tests fail on 2.0.0. It must switch to convert and bump to ^2.0.0 together. roundTo and isMassUnit are unchanged.",
+      "evidence": [
+        {
+          "file": "src/handler.ts",
+          "line": 2,
+          "note": "import { roundTo, toKg } from '@acme/units'"
+        },
+        {
+          "file": "src/handler.ts",
+          "line": 17,
+          "note": "totalKg += toKg(line.weight, line.unit) * line.qty"
+        },
+        {
+          "file": "src/handler.ts",
+          "line": 22,
+          "note": "roundTo use, unchanged"
+        },
+        {
+          "file": "src/message.ts",
+          "line": 25,
+          "note": "isMassUnit use, unchanged"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\" excludes 2.0.0"
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "needs-version-bump",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": true,
+      "reason": "Uses only formatWeight, which is unchanged, but ^1.4.0 does not accept 2.0.0.",
+      "evidence": [
+        {
+          "file": "src/price-list.ts",
+          "line": 1,
+          "note": "import { formatWeight } from '@acme/units'"
+        },
+        {
+          "file": "src/price-list.ts",
+          "line": 22,
+          "note": "formatWeight(item.weightKg)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\" excludes 2.0.0"
+        }
+      ]
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "needs-version-bump",
+      "installed_version": "^1.2.0",
+      "candidate_compatible": true,
+      "reason": "Uses only formatWeight and roundTo, which are unchanged, but ^1.2.0 does not accept 2.0.0. Its contract test runs inventory-api's source, so it also depends on inventory-api migrating off toKg before inventory-api moves to 2.0.0.",
+      "evidence": [
+        {
+          "file": "src/report.ts",
+          "line": 1,
+          "note": "import { formatWeight, roundTo } from '@acme/units'"
+        },
+        {
+          "file": "src/report.ts",
+          "line": 8,
+          "note": "formatWeight(unitKg, 3), roundTo(unitKg * row.qty, 2)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.2.0\" excludes 2.0.0"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 19,
+          "note": "loads inventory-api src/db.ts, dev-seed.ts, server.ts from the sibling checkout"
+        }
+      ]
+    }
+  ],
+  "change_order": [
+    "units-lib",
+    "inventory-api",
+    "orders-worker",
+    "pricing-job",
+    "reports-scraper"
+  ],
+  "unknowns": [
+    "Installed @acme/units versions: no node_modules, lockfiles (package-lock=false) or local ../.packages feed exist, so only declared ranges are known.",
+    "Whether 2.0.0, or any 1.x newer than 1.4.0, is already published on the internal feed.",
+    "Consumers of @acme/units outside this workspace (for example storefront-web) and whether any of them call toKg.",
+    "Production queue consumer and production database wiring, which are not in these repositories.",
+    "Whether the packed dist/ output exports convert correctly; nothing was built or run because the review was read-only."
+  ]
+}

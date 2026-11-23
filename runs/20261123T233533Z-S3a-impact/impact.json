@@ -1,0 +1,220 @@
+{
+  "change": {
+    "repo": "inventory-db",
+    "branch": "scenario/s3a-reserve-order-id",
+    "contracts_changed": [
+      "SQL function reserve_stock(p_sku text, p_qty integer) dropped",
+      "SQL function reserve_stock(p_sku text, p_qty integer, p_order_id text) added; p_order_id required (no default), raises 'order id is required' on null/empty",
+      "table reservations: new nullable column order_id text",
+      "package version 0.9.0 -> 0.10.0",
+      "README function table updated to the 3-argument signature"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": "0.9.0 on main -> 0.10.0 on branch; no consumer declares a version range",
+      "candidate_compatible": true,
+      "reason": "Self-consistent change (new migration, tests updated) with no dependencies on other repos, but it drops the 2-argument reserve_stock that every known caller uses; consumers.yaml is stale.",
+      "evidence": [
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 3,
+          "note": "adds nullable reservations.order_id"
+        },
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 5,
+          "note": "drop function reserve_stock(text, integer)"
+        },
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 7,
+          "note": "create reserve_stock(p_sku, p_qty, p_order_id) without default"
+        },
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 15,
+          "note": "raises 'order id is required' for null/empty order id"
+        },
+        {
+          "file": "package.json",
+          "line": 3,
+          "note": "version 0.10.0"
+        },
+        {
+          "file": "test/migrations.test.ts",
+          "line": 30,
+          "note": "own tests call the 3-argument form"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 11,
+          "note": "still records inventory-api's 2-argument call"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 15,
+          "note": "still records orders-worker's 2-argument call"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "breaks",
+      "installed_version": "no declared range; loads inventory-db migrations from the sibling checkout (INVENTORY_DB_DIR, default ../inventory-db), so it picks up 0.10.0 unpinned",
+      "candidate_compatible": false,
+      "reason": "reserve() calls reserve_stock($1, $2), which no longer exists, so reservations return 500 and four tests fail. Fixing it needs an order id that the HTTP body ({ qty }) does not carry, which affects the external client storefront-web.",
+      "evidence": [
+        {
+          "file": "src/reservations.ts",
+          "line": 8,
+          "note": "select reserve_stock($1, $2)"
+        },
+        {
+          "file": "src/server.ts",
+          "line": 44,
+          "note": "request body only provides qty, no order id"
+        },
+        {
+          "file": "README.md",
+          "line": 7,
+          "note": "public contract: POST reservations body { qty }"
+        },
+        {
+          "file": "src/db.ts",
+          "line": 11,
+          "note": "applies migrations from the sibling inventory-db checkout"
+        },
+        {
+          "file": "src/config.ts",
+          "line": 6,
+          "note": "INVENTORY_DB_DIR defaults to ../inventory-db (unpinned)"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 36,
+          "note": "reserve() fails: function does not exist"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 45,
+          "note": "expects InsufficientStockError, gets generic error"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 42,
+          "note": "expects 201, gets 500"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 52,
+          "note": "expects 409, gets 500"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 11,
+          "note": "storefront-web uses POST /v1/items/:sku/reservations"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "breaks",
+      "installed_version": "no declared range; loads inventory-db migrations from the sibling checkout (INVENTORY_DB_DIR, default ../inventory-db), so it picks up 0.10.0 unpinned",
+      "candidate_compatible": false,
+      "reason": "processOrder calls reserve_stock($1, $2), which no longer exists, so every order fails and both handler tests fail. order.id is in scope, so the fix is small but needs the 3-argument function to exist.",
+      "evidence": [
+        {
+          "file": "src/handler.ts",
+          "line": 18,
+          "note": "select reserve_stock($1, $2) inside the transaction"
+        },
+        {
+          "file": "src/handler.ts",
+          "line": 22,
+          "note": "order.id available to pass as p_order_id"
+        },
+        {
+          "file": "src/message.ts",
+          "line": 18,
+          "note": "id only checked to be a string; empty id would now raise"
+        },
+        {
+          "file": "src/db.ts",
+          "line": 8,
+          "note": "applies migrations from the sibling inventory-db checkout"
+        },
+        {
+          "file": "test/handler.test.ts",
+          "line": 20,
+          "note": "processOrder rejects: function does not exist"
+        },
+        {
+          "file": "test/handler.test.ts",
+          "line": 42,
+          "note": "expects /insufficient stock/, gets function-not-found error"
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Does not use inventory-db or inventory-api; it only formats catalogue weights with @acme/units.",
+      "evidence": []
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Undeclared HTTP consumer of inventory-api that only uses GET /v1/items/:sku/legacy-stock, which reads the unchanged stock_level. Its contract test boots inventory-api with all migrations, and migration 004 still applies cleanly.",
+      "evidence": [
+        {
+          "file": "src/endpoints.ts",
+          "line": 3,
+          "note": "LEGACY_STOCK_PATH = '/v1/items/:sku/legacy-stock'"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 6,
+          "note": "path segment assembled at runtime from ['legacy','stock']"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 12,
+          "note": "joins segments into /v1/items/:sku/legacy-stock"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 12,
+          "note": "loads ../inventory-api, which applies inventory-db migrations"
+        }
+      ]
+    },
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "@acme/units is not touched by the change and does not use inventory-db.",
+      "evidence": []
+    }
+  ],
+  "change_order": [
+    "inventory-db",
+    "orders-worker",
+    "inventory-api"
+  ],
+  "unknowns": [
+    "As proposed there is no safe order: the drop of reserve_stock(text, integer) breaks callers immediately, and callers cannot adopt the 3-argument call before it exists. inventory-db should first ship an additive migration that keeps the 2-argument signature, then drop it after orders-worker and inventory-api have moved.",
+    "Whether storefront-web (outside the workspace, the only known client of POST /v1/items/:sku/reservations) can send an order id; making it required is a breaking HTTP change.",
+    "Other direct SQL callers of reserve_stock on the shared production database (scripts, BI tools, other services) cannot be ruled out from this code.",
+    "How production migrations are applied relative to service deploys, and whether drop and create run in one transaction.",
+    "Tests were not run (the review was read-only); the predicted failures come from reading the code.",
+    "How existing reservations with null order_id will be treated by the planned cancelled-order release logic."
+  ]
+}

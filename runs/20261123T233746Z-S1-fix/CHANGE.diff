@@ -1,0 +1,121 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index e313791..d0a8e2b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -6,7 +6,7 @@ every export in `src/index.ts` as a public contract.
+ 
+ ## Layout
+ 
+-- `src/index.ts`: the whole public API (`toKg`, `roundTo`, `formatWeight`,
++- `src/index.ts`: the whole public API (`convert`, `roundTo`, `formatWeight`,
+   `isMassUnit`, `StockStatus`, `MassUnit`).
+ - `scripts/strip-types.mjs`: builds `dist/` with Node's type stripper on
+   `npm pack` (Node does not strip types inside `node_modules`).
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7af6e6f..a69d3a3 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,6 +3,14 @@
+ `@acme/units` follows semver. Anything exported from `src/index.ts` is public
+ API; removing or changing the signature of an export is a major release.
+ 
++## 2.0.0
++
++- BREAKING: `toKg(value, unit)` is removed. Use
++  `convert(value, { from: unit, to: 'kg' })`, which converts between any two
++  supported units.
++- Everything else (`formatWeight`, `roundTo`, `isMassUnit`, `StockStatus`,
++  `MassUnit`) is unchanged.
++
+ ## 1.4.0
+ 
+ - Add `StockStatus` (`IN_STOCK`, `BACKORDERED`).
+diff --git a/README.md b/README.md
+index fd369c0..d72c928 100644
+--- a/README.md
++++ b/README.md
+@@ -3,9 +3,9 @@
+ Weight helpers shared across Acme inventory services.
+ 
+ ```ts
+-import { toKg, formatWeight } from '@acme/units';
++import { convert, formatWeight } from '@acme/units';
+ 
+-formatWeight(toKg(1.5, 'lb')); // "0.68 kg"
++formatWeight(convert(1.5, { from: 'lb', to: 'kg' })); // "0.68 kg"
+ ```
+ 
+ Run `npm test`. Publish with `npm pack` (the internal feed takes tarballs).
+diff --git a/package.json b/package.json
+index e381483..e107a7a 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@acme/units",
+-  "version": "1.4.0",
++  "version": "2.0.0",
+   "description": "Weight and unit helpers shared across Acme inventory services.",
+   "type": "module",
+   "license": "MIT",
+diff --git a/src/index.ts b/src/index.ts
+index a89fd32..8e2b678 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -18,10 +18,17 @@ export function isMassUnit(value: string): value is MassUnit {
+   return Object.hasOwn(KG_PER_UNIT, value);
+ }
+ 
+-/** Convert a weight expressed in `unit` to kilograms. */
+-export function toKg(value: number, unit: MassUnit): number {
+-  if (!isMassUnit(unit)) throw new RangeError(`Unknown mass unit: ${unit}`);
+-  return value * KG_PER_UNIT[unit];
++export interface ConvertOptions {
++  from: MassUnit;
++  to: MassUnit;
++}
++
++/** Convert a weight between any two supported units. */
++export function convert(value: number, options: ConvertOptions): number {
++  const { from, to } = options;
++  if (!isMassUnit(from)) throw new RangeError(`Unknown mass unit: ${from}`);
++  if (!isMassUnit(to)) throw new RangeError(`Unknown mass unit: ${to}`);
++  return (value * KG_PER_UNIT[from]) / KG_PER_UNIT[to];
+ }
+ 
+ /** Round to a fixed number of decimals (half away from zero for positives). */
+diff --git a/test/units.test.ts b/test/units.test.ts
+index 3535a0a..3de1a87 100644
+--- a/test/units.test.ts
++++ b/test/units.test.ts
+@@ -1,17 +1,22 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+-import { formatWeight, isMassUnit, roundTo, StockStatus, toKg } from '../src/index.ts';
++import { convert, formatWeight, isMassUnit, roundTo, StockStatus } from '../src/index.ts';
+ 
+-test('toKg converts every supported unit', () => {
+-  assert.equal(toKg(2, 'kg'), 2);
+-  assert.equal(toKg(500, 'g'), 0.5);
+-  assert.equal(roundTo(toKg(1, 'lb'), 6), 0.453592);
+-  assert.equal(roundTo(toKg(16, 'oz'), 6), 0.453592);
++test('convert handles every supported unit to kg', () => {
++  assert.equal(convert(2, { from: 'kg', to: 'kg' }), 2);
++  assert.equal(convert(500, { from: 'g', to: 'kg' }), 0.5);
++  assert.equal(roundTo(convert(1, { from: 'lb', to: 'kg' }), 6), 0.453592);
++  assert.equal(roundTo(convert(16, { from: 'oz', to: 'kg' }), 6), 0.453592);
+ });
+ 
+-test('toKg rejects unknown units', () => {
++test('convert works between non-kg units', () => {
++  assert.equal(roundTo(convert(1, { from: 'lb', to: 'oz' }), 6), 16);
++  assert.equal(convert(1, { from: 'kg', to: 'g' }), 1000);
++});
++
++test('convert rejects unknown units', () => {
+   // @ts-expect-error deliberately wrong unit
+-  assert.throws(() => toKg(1, 'stone'), RangeError);
++  assert.throws(() => convert(1, { from: 'stone', to: 'kg' }), RangeError);
+ });
+ 
+ test('isMassUnit narrows strings', () => {

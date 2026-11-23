@@ -1,0 +1,33 @@
+{
+  "branches": [
+    {
+      "repo": "inventory-api",
+      "branch": "fix/S1-inventory-api",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": []
+    },
+    {
+      "repo": "orders-worker",
+      "branch": "fix/S1-orders-worker",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": []
+    },
+    {
+      "repo": "pricing-job",
+      "branch": "fix/S1-pricing-job",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": []
+    },
+    {
+      "repo": "reports-scraper",
+      "branch": "fix/S1-reports-scraper",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": []
+    }
+  ],
+  "summary": "All four fix branches correctly adopt @acme/units 2.0.0. Each declared range is now ^2.0.0 and accepts the candidate, and a search of every repository finds no remaining use of the removed toKg. The two real call sites (inventory-api src/items.ts:37 and orders-worker src/handler.ts:17) map toKg(value, unit) to convert(value, { from: unit, to: 'kg' }). That keeps argument order, numeric results (dividing by 1 is exact) and RangeError handling identical. pricing-job and reports-scraper only use formatWeight and roundTo, which are unchanged, so bumping the range is the complete fix for them. Each branch diff matches its fixes/<repo>.diff exactly, the working trees are clean, and there are no test edits, weakened assertions, new dependencies or unrelated changes beyond one matching AGENTS.md wording update in inventory-api. post-fix-verify.json reports a pass for all four (10/10, 3/3, 2/2 and 3/3 tests). Outside the branches, units-lib/consumers.yaml still lists toKg and the old ^1.x ranges and should be refreshed after merge."
+}

@@ -1,0 +1,183 @@
+
+> @acme/inventory-api@3.7.0 test
+> node --test test/*.test.ts
+
+✖ getItem converts weight to kg and derives status (2585.683076ms)
+✖ getItem exposes reorder point and needsReorder (1511.185187ms)
+✖ getItem returns null for unknown SKUs (1480.042749ms)
+✔ getLegacyStock returns the pre-v1 shape (1512.131101ms)
+✖ reserve lowers available stock (1494.18537ms)
+✔ reserve raises InsufficientStockError when stock is short (1451.311279ms)
+✖ GET /v1/items/:sku (2513.337753ms)
+✔ GET /v1/items/:sku/legacy-stock (9.439013ms)
+✔ POST /v1/items/:sku/reservations (13.546144ms)
+✔ POST reservations returns 409 when stock is short (12.586431ms)
+✔ unknown routes return 404 (2.755927ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 6
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20306.974875
+
+✖ failing tests:
+
+test at test/items.test.ts:14:1
+✖ getItem converts weight to kg and derives status (2585.683076ms)
+  error: column i.reorder_point does not exist
+      at pe.Oe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 113,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: undefined,
+    position: '54',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3850',
+    routine: 'errorMissingColumn',
+    query: 'select i.sku, i.name, i.weight_value, i.weight_unit, i.reorder_point,\n            s.on_hand, s.reserved, s.available\n       from items i\n       cross join lateral stock_level(i.sku) s\n      where i.sku = $1',
+    params: [ 'BRKT-200' ],
+    queryOptions: undefined
+  }
+
+test at test/items.test.ts:24:1
+✖ getItem exposes reorder point and needsReorder (1511.185187ms)
+  error: column i.reorder_point does not exist
+      at pe.Oe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 113,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: undefined,
+    position: '54',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3850',
+    routine: 'errorMissingColumn',
+    query: 'select i.sku, i.name, i.weight_value, i.weight_unit, i.reorder_point,\n            s.on_hand, s.reserved, s.available\n       from items i\n       cross join lateral stock_level(i.sku) s\n      where i.sku = $1',
+    params: [ 'BOLT-M8' ],
+    queryOptions: undefined
+  }
+
+test at test/items.test.ts:33:1
+✖ getItem returns null for unknown SKUs (1480.042749ms)
+  error: column i.reorder_point does not exist
+      at pe.Oe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 113,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: undefined,
+    position: '54',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3850',
+    routine: 'errorMissingColumn',
+    query: 'select i.sku, i.name, i.weight_value, i.weight_unit, i.reorder_point,\n            s.on_hand, s.reserved, s.available\n       from items i\n       cross join lateral stock_level(i.sku) s\n      where i.sku = $1',
+    params: [ 'NOPE' ],
+    queryOptions: undefined
+  }
+
+test at test/items.test.ts:43:1
+✖ reserve lowers available stock (1494.18537ms)
+  error: column i.reorder_point does not exist
+      at pe.Oe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<workspace>/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 113,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: undefined,
+    position: '54',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3850',
+    routine: 'errorMissingColumn',
+    query: 'select i.sku, i.name, i.weight_value, i.weight_unit, i.reorder_point,\n            s.on_hand, s.reserved, s.available\n       from items i\n       cross join lateral stock_level(i.sku) s\n      where i.sku = $1',
+    params: [ 'BRKT-200' ],
+    queryOptions: undefined
+  }
+
+test at test/server.test.ts:22:1
+✖ GET /v1/items/:sku (2513.337753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file://<workspace>/inventory-api/test/server.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

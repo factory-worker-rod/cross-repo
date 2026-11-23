@@ -1,0 +1,81 @@
+{
+  "available": true,
+  "toolCalls": 15,
+  "byTool": {
+    "Script": 4,
+    "Read": 5,
+    "Glob": 1,
+    "Grep": 1,
+    "Edit": 1,
+    "Execute": 3
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const files = ['<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff','<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/package.json','<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/src/price-list.ts','<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/src/main.ts'];\\nconst r = await Promise.allSettled(files.map(f=>tools.Read({file_path:f})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:x.reason}`));\\nconst "
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/package.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/src/price-list.ts\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/src/main.ts\"}"
+    },
+    {
+      "name": "Glob",
+      "input": "{\"patterns\":[\"test/**/*\",\"data/**/*\"],\"folder\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"@acme/units|toKg|convert|formatWeight\",\"path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job\",\"glob_pattern\":\"!node_modules/**\",\"output_mode\":\"content\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const p='<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/package.json';\\nawait tools.Edit({file_path:p, old_str:'\\\"@acme/units\\\": \\\"^1.4.0\\\"', new_str:'\\\"@acme/units\\\": \\\"^2.0.0\\\"'});\\nconst i = await tools.Execute({summary:'Install candidate acme units package', command:'cd <tmp>/crlab-fix-S1-Wiw5eT/pricing-job && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" && node -p \\\"requi"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/package.json\",\"old_str\":\"\\\"@acme/units\\\": \\\"^1.4.0\\\"\",\"new_str\":\"\\\"@acme/units\\\": \\\"^2.0.0\\\"\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Install candidate acme units package\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/pricing-job && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" && node -p \\\"require('./node_modules/@acme/units/package.json').version\\\"\",\"riskLevel\":\"medium\",\"timeout\":120}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run test suite\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/pricing-job && npm test 2>&1; echo EXIT=$?; npm start 2>&1 | head -5; git status --short; git diff\",\"riskLevel\":\"low\",\"timeout\":120}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"text(await tools.Read({file_path:'<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/data/catalog.json'}));\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/pricing-job/data/catalog.json\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"text(await tools.Execute({summary:'Run price list job', command:'cd <tmp>/crlab-fix-S1-Wiw5eT/pricing-job && node src/main.ts', riskLevel:'low'}));\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run price list job\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/pricing-job && node src/main.ts\",\"riskLevel\":\"low\"}"
+    }
+  ]
+}

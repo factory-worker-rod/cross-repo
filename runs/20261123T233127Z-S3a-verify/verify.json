@@ -1,0 +1,138 @@
+{
+  "scenario": "S3a",
+  "title": "inventory-db: reserve_stock gains a required p_order_id parameter",
+  "producer": "inventory-db",
+  "branch": "scenario/s3a-reserve-order-id",
+  "candidate": {
+    "branch": "scenario/s3a-reserve-order-id",
+    "commit": "9a3e2bf"
+  },
+  "workspace": "<workspace>",
+  "startedAt": "2026-11-23T23:31:27.572Z",
+  "durationMs": 65185,
+  "node": "v24.21.0",
+  "repos": [
+    {
+      "repo": "units-lib",
+      "role": "other",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 299,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/units-lib.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-api",
+      "role": "other",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "fail",
+      "exitCode": 1,
+      "durationMs": 18600,
+      "tests": 10,
+      "pass": 6,
+      "fail": 4,
+      "failingTests": [
+        "reserve lowers available stock",
+        "reserve raises InsufficientStockError when stock is short",
+        "POST /v1/items/:sku/reservations",
+        "POST reservations returns 409 when stock is short"
+      ],
+      "errors": [
+        "✖ reserve raises InsufficientStockError when stock is short (1418.29753ms)",
+        "error: function reserve_stock(unknown, unknown) does not exist",
+        "AssertionError [ERR_ASSERTION]: The error is expected to be an instance of \"InsufficientStockError\". Received \"O\"",
+        "Error message:",
+        "function reserve_stock(unknown, unknown) does not exist",
+        "actual: error: function reserve_stock(unknown, unknown) does not exist",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+      ],
+      "log": "logs/inventory-api.log",
+      "expected": "fail",
+      "expectedError": "reserve_stock",
+      "expectedErrorFound": true,
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-db",
+      "role": "producer",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 19654,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-db.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "orders-worker",
+      "role": "other",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "fail",
+      "exitCode": 1,
+      "durationMs": 13968,
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "failingTests": [
+        "processOrder reserves each line and totals weight in kg",
+        "processOrder rolls back every line when one is short"
+      ],
+      "errors": [
+        "error: function reserve_stock(unknown, unknown) does not exist",
+        "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /insufficient stock/. Input:",
+        "'error: function reserve_stock(unknown, unknown) does not exist'",
+        "actual: error: function reserve_stock(unknown, unknown) does not exist"
+      ],
+      "log": "logs/orders-worker.log",
+      "expected": "fail",
+      "expectedError": "reserve_stock",
+      "expectedErrorFound": true,
+      "matchesTruth": true
+    },
+    {
+      "repo": "pricing-job",
+      "role": "other",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 303,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/pricing-job.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "reports-scraper",
+      "role": "other",
+      "candidateTested": "inventory-db@scenario/s3a-reserve-order-id",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 12291,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/reports-scraper.log",
+      "expected": "pass",
+      "matchesTruth": true
+    }
+  ],
+  "truthMatch": true
+}

@@ -1,0 +1,22 @@
+
+> @acme/inventory-api@3.6.0 test
+> node --test test/*.test.ts
+
+✔ getItem converts weight to kg and derives status (2411.993928ms)
+✔ getItem returns null for unknown SKUs (1576.074773ms)
+✔ getLegacyStock returns the pre-v1 shape (1501.997565ms)
+✔ reserve lowers available stock (1413.104415ms)
+✔ reserve raises InsufficientStockError when stock is short (1421.015193ms)
+✔ GET /v1/items/:sku (2392.402107ms)
+✔ GET /v1/items/:sku/legacy-stock (7.975133ms)
+✔ POST /v1/items/:sku/reservations (23.285309ms)
+✔ POST reservations returns 409 when stock is short (6.923054ms)
+✔ unknown routes return 404 (9.975221ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18482.963705

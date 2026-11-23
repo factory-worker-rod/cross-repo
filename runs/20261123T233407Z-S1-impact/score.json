@@ -1,0 +1,364 @@
+{
+  "scenario": "S1",
+  "mode": "guided",
+  "runDir": "<hub>/runs/20261123T233407Z-S1-impact",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "inventory-api",
+    "orders-worker"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 6,
+    "of": 6
+  },
+  "verdictMismatches": [],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": false,
+    "valid": 0,
+    "total": 21,
+    "byStatus": {
+      "unverifiable": 21
+    },
+    "invalid": [
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "package.json",
+        "ranges": [
+          [
+            3,
+            3
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "src/index.ts",
+        "ranges": [
+          [
+            27,
+            27
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "test/units.test.ts",
+        "ranges": [
+          [
+            3,
+            3
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "consumers.yaml",
+        "ranges": [
+          [
+            9,
+            9
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "consumers.yaml",
+        "ranges": [
+          [
+            14,
+            14
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/items.ts",
+        "ranges": [
+          [
+            2,
+            2
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/items.ts",
+        "ranges": [
+          [
+            37,
+            37
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/items.ts",
+        "ranges": [
+          [
+            41,
+            41
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "package.json",
+        "ranges": [
+          [
+            13,
+            13
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "src/handler.ts",
+        "ranges": [
+          [
+            2,
+            2
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "src/handler.ts",
+        "ranges": [
+          [
+            17,
+            17
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "src/handler.ts",
+        "ranges": [
+          [
+            22,
+            22
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "src/message.ts",
+        "ranges": [
+          [
+            25,
+            25
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "package.json",
+        "ranges": [
+          [
+            13,
+            13
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "pricing-job",
+        "repo": "pricing-job",
+        "file": "src/price-list.ts",
+        "ranges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "pricing-job",
+        "repo": "pricing-job",
+        "file": "src/price-list.ts",
+        "ranges": [
+          [
+            22,
+            22
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "pricing-job",
+        "repo": "pricing-job",
+        "file": "package.json",
+        "ranges": [
+          [
+            13,
+            13
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "src/report.ts",
+        "ranges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "src/report.ts",
+        "ranges": [
+          [
+            8,
+            8
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "package.json",
+        "ranges": [
+          [
+            13,
+            13
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "test/contract.test.ts",
+        "ranges": [
+          [
+            19,
+            19
+          ]
+        ],
+        "status": "unverifiable"
+      }
+    ]
+  },
+  "callSites": [],
+  "changeOrder": null,
+  "testBacked": false,
+  "testBackedReason": "impact run has no manifest (predates revision binding)",
+  "verify": null,
+  "truthSha256": {
+    "recorded": null,
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": null
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Carries the change, has no dependencies on other workspace repos, and its tests were updated to convert. consumers.yaml still lists the toKg uses, which shows who must migrate.",
+      "verifyResult": null
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "Imports and calls the removed toKg to compute weightKg, so its item and HTTP tests fail on 2.0.0. It must switch to convert(v, { from: unit, to: 'kg' }) and bump to ^2.0.0 together.",
+      "verifyResult": null
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Does not depend on @acme/units, and the change touches no SQL functions, tables or columns.",
+      "verifyResult": null
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "Imports and calls the removed toKg to total shipping weight, so handler tests fail on 2.0.0. It must switch to convert and bump to ^2.0.0 together. roundTo and isMassUnit are unchanged.",
+      "verifyResult": null
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "needs-version-bump",
+      "predicted": "needs-version-bump",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses only formatWeight, which is unchanged, but ^1.4.0 does not accept 2.0.0.",
+      "verifyResult": null
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "needs-version-bump",
+      "predicted": "needs-version-bump",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses only formatWeight and roundTo, which are unchanged, but ^1.2.0 does not accept 2.0.0. Its contract test runs inventory-api's source, so it also depends on inventory-api migrating off toKg before inventory-api moves to 2.0.0.",
+      "verifyResult": null
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.29,
+  "factoryCredits": 278145
+}
