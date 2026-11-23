@@ -1,0 +1,24 @@
+# Every repository this workspace can read. One entry per git repo; the
+# directory name equals the repo name.
+repos:
+  - name: units-lib
+    kind: library
+    publishes: "@acme/units"
+    owner: platform-team
+  - name: inventory-api
+    kind: service
+    exposes: "HTTP /v1/items"
+    owner: inventory-team
+  - name: inventory-db
+    kind: database
+    exposes: "Postgres schema and SQL functions"
+    owner: inventory-team
+  - name: orders-worker
+    kind: worker
+    owner: fulfillment-team
+  - name: pricing-job
+    kind: batch-job
+    owner: pricing-team
+  - name: reports-scraper
+    kind: batch-job
+    owner: finance-ops

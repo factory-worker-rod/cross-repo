@@ -1,0 +1,19 @@
+{
+  "name": "@acme/inventory-api",
+  "version": "3.6.0",
+  "private": true,
+  "description": "HTTP API for Acme item and stock data.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@acme/units": "^1.4.0",
+    "@electric-sql/pglite": "0.6.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

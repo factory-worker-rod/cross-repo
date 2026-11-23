@@ -1,0 +1,19 @@
+{
+  "name": "cross-repo-change-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sample: one change, every repo it touches. Not a supported product.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bootstrap": "sh scripts/bootstrap.sh",
+    "fingerprints": "sh scripts/check-fingerprints.sh"
+  },
+  "devDependencies": {
+    "semver": "7.8.6",
+    "yaml": "2.9.1"
+  }
+}
