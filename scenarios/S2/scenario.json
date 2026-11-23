@@ -1,0 +1,9 @@
+{
+  "id": "S2",
+  "producer": "inventory-api",
+  "kind": "service",
+  "branch": "scenario/s2-remove-legacy-stock",
+  "title": "inventory-api 4.0.0: remove GET /v1/items/:sku/legacy-stock",
+  "message": "Remove unused GET /v1/items/:sku/legacy-stock (no traffic in access logs)",
+  "patch": "inventory-api.patch"
+}

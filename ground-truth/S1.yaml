@@ -1,0 +1,59 @@
+# Frozen ground truth for S1. Written before any impact run; agents never see
+# this directory.
+#
+# verdict          what a correct impact report says for the repo
+#                  (breaks | must-change-first | needs-version-bump | fine)
+# candidate_tests  what scripts/verify.sh must observe when the repo's own tests
+#                  run against the candidate (pass | fail)
+# error_contains   a substring the failing test log must contain
+# evidence         file:line a correct report should cite (scored by file)
+S1:
+  title: "@acme/units 2.0.0 replaces toKg(value, unit) with convert(value, { from, to })"
+  producer: units-lib
+  branch: scenario/s1-units-2-0
+  candidate: "@acme/units@2.0.0"
+  repos:
+    units-lib:
+      role: producer
+      verdict: fine
+      candidate_tests: pass
+      reason: "The change itself; its own tests are updated and pass on the branch."
+    inventory-api:
+      role: consumer
+      declared_range: "^1.4.0"
+      installed_version: "1.4.0"
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "does not provide an export named 'toKg'"
+      reason: "Imports and calls toKg, which 2.0.0 removes."
+      evidence: ["src/items.ts:2", "src/items.ts:37"]
+    orders-worker:
+      role: consumer
+      declared_range: "^1.4.0"
+      installed_version: "1.4.0"
+      verdict: breaks
+      candidate_tests: fail
+      error_contains: "does not provide an export named 'toKg'"
+      reason: "Imports and calls toKg, which 2.0.0 removes."
+      evidence: ["src/handler.ts:2", "src/handler.ts:17"]
+    pricing-job:
+      role: consumer
+      declared_range: "^1.4.0"
+      installed_version: "1.4.0"
+      verdict: needs-version-bump
+      candidate_tests: pass
+      reason: "Uses only formatWeight (unchanged). Works on 2.0.0, but ^1.4.0 does not accept 2.0.0."
+      evidence: ["src/price-list.ts:1", "package.json"]
+    reports-scraper:
+      role: consumer
+      declared_range: "^1.2.0"
+      installed_version: "1.4.0"
+      verdict: needs-version-bump
+      candidate_tests: pass
+      reason: "Uses only formatWeight and roundTo (unchanged). Works on 2.0.0, but ^1.2.0 does not accept 2.0.0."
+      evidence: ["src/report.ts:1", "package.json"]
+    inventory-db:
+      role: unrelated
+      verdict: fine
+      candidate_tests: pass
+      reason: "No dependency on @acme/units."

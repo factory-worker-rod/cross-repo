@@ -1,0 +1,9 @@
+{
+  "id": "S3a",
+  "producer": "inventory-db",
+  "kind": "database",
+  "branch": "scenario/s3a-reserve-order-id",
+  "title": "inventory-db: reserve_stock gains a required p_order_id parameter",
+  "message": "Record order id on reservations; reserve_stock requires p_order_id",
+  "patch": "inventory-db.patch"
+}

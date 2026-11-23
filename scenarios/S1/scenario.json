@@ -1,0 +1,9 @@
+{
+  "id": "S1",
+  "producer": "units-lib",
+  "kind": "library",
+  "branch": "scenario/s1-units-2-0",
+  "title": "@acme/units 2.0.0: replace toKg(value, unit) with convert(value, { from, to })",
+  "message": "Release 2.0.0: replace toKg with convert(value, { from, to })",
+  "patch": "units-lib.patch"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "S3b",
+  "producer": "inventory-api",
+  "kind": "service",
+  "branch": "scenario/s3b-reorder-point",
+  "title": "inventory-api 3.7.0: expose reorderPoint and needsReorder on items (reads items.reorder_point)",
+  "message": "Expose reorderPoint and needsReorder on item responses",
+  "patch": "inventory-api.patch"
+}

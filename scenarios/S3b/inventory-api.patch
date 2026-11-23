@@ -1,0 +1,99 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d9b6360..80c1ca6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # Changelog
+ 
++## 3.7.0
++
++- Add `reorderPoint` and `needsReorder` to item responses.
++
+ ## 3.6.0
+ 
+ - Add `status` (`IN_STOCK`, `BACKORDERED`) to item responses.
+diff --git a/README.md b/README.md
+index e940ef5..19bc836 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ | Method | Path | Response |
+ |---|---|---|
+-| GET | `/v1/items/:sku` | `{ sku, name, weightKg, onHand, reserved, available, status }` |
++| GET | `/v1/items/:sku` | `{ sku, name, weightKg, onHand, reserved, available, status, reorderPoint, needsReorder }` |
+ | GET | `/v1/items/:sku/legacy-stock` | `{ sku, qty }` (pre-v1 shape) |
+ | POST | `/v1/items/:sku/reservations` | `{ reservationId }`, body `{ qty }` |
+ | GET | `/healthz` | `{ ok: true }` |
+diff --git a/package.json b/package.json
+index 460d4d1..1e3a699 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@acme/inventory-api",
+-  "version": "3.6.0",
++  "version": "3.7.0",
+   "private": true,
+   "description": "HTTP API for Acme item and stock data.",
+   "type": "module",
+diff --git a/src/items.ts b/src/items.ts
+index 81305a7..7528934 100644
+--- a/src/items.ts
++++ b/src/items.ts
+@@ -9,6 +9,8 @@ export interface Item {
+   reserved: number;
+   available: number;
+   status: StockStatus;
++  reorderPoint: number;
++  needsReorder: boolean;
+ }
+ 
+ interface ItemRow {
+@@ -16,6 +18,7 @@ interface ItemRow {
+   name: string;
+   weight_value: string | number;
+   weight_unit: MassUnit;
++  reorder_point: number;
+   on_hand: number;
+   reserved: number;
+   available: number;
+@@ -23,7 +26,8 @@ interface ItemRow {
+ 
+ export async function getItem(db: PGlite, sku: string): Promise<Item | null> {
+   const { rows } = await db.query<ItemRow>(
+-    `select i.sku, i.name, i.weight_value, i.weight_unit, s.on_hand, s.reserved, s.available
++    `select i.sku, i.name, i.weight_value, i.weight_unit, i.reorder_point,
++            s.on_hand, s.reserved, s.available
+        from items i
+        cross join lateral stock_level(i.sku) s
+       where i.sku = $1`,
+@@ -39,6 +43,8 @@ export async function getItem(db: PGlite, sku: string): Promise<Item | null> {
+     reserved: row.reserved,
+     available: row.available,
+     status: row.available > 0 ? StockStatus.IN_STOCK : StockStatus.BACKORDERED,
++    reorderPoint: row.reorder_point,
++    needsReorder: row.available <= row.reorder_point,
+   };
+ }
+ 
+diff --git a/test/items.test.ts b/test/items.test.ts
+index a81ae09..67749e9 100644
+--- a/test/items.test.ts
++++ b/test/items.test.ts
+@@ -21,6 +21,15 @@ test('getItem converts weight to kg and derives status', async () => {
+   assert.equal(plate?.status, 'BACKORDERED');
+ });
+ 
++test('getItem exposes reorder point and needsReorder', async () => {
++  const db = await seeded();
++  const bolt = await getItem(db, 'BOLT-M8');
++  assert.equal(bolt?.reorderPoint, 0);
++  assert.equal(bolt?.needsReorder, false);
++  const plate = await getItem(db, 'PLATE-A4');
++  assert.equal(plate?.needsReorder, true);
++});
++
+ test('getItem returns null for unknown SKUs', async () => {
+   const db = await seeded();
+   assert.equal(await getItem(db, 'NOPE'), null);
