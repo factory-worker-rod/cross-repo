@@ -1,0 +1,6 @@
+[
+  { "sku": "BOLT-M8", "name": "Hex bolt M8 x 40", "weightKg": 0.012, "unitPriceCents": 18 },
+  { "sku": "NUT-M8", "name": "Hex nut M8", "weightKg": 0.005, "unitPriceCents": 6 },
+  { "sku": "BRKT-200", "name": "Steel bracket, 200 mm", "weightKg": 0.68, "unitPriceCents": 1450 },
+  { "sku": "PLATE-A4", "name": "Mounting plate", "weightKg": 2.2, "unitPriceCents": 3900 }
+]

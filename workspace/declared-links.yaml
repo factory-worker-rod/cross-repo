@@ -1,0 +1,9 @@
+# Dependency edges that teams have declared (consumer -> provider).
+# Maintained by hand during service registration.
+links:
+  - { from: inventory-api, to: units-lib, via: "npm @acme/units" }
+  - { from: orders-worker, to: units-lib, via: "npm @acme/units" }
+  - { from: pricing-job, to: units-lib, via: "npm @acme/units" }
+  - { from: reports-scraper, to: units-lib, via: "npm @acme/units" }
+  - { from: inventory-api, to: inventory-db, via: "SQL: table items, functions stock_level, reserve_stock" }
+  - { from: orders-worker, to: inventory-db, via: "SQL: function reserve_stock" }

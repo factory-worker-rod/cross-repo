@@ -1,0 +1,20 @@
+{
+  "name": "@acme/inventory-db",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Schema, migrations and SQL functions for the Acme inventory database.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./apply": "./src/apply.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
