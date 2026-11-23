@@ -1,0 +1,11 @@
+# Known clients of the inventory-api HTTP contract, maintained by hand by the
+# inventory team from client registrations and the edge proxy access log
+# (ops/access-sample.log). The review-guidelines skill reads this file. It can
+# be incomplete or stale; when it disagrees with the code, the code wins.
+service: inventory-api
+consumers:
+  - client: storefront-web
+    in_workspace: false
+    uses:
+      - { route: "GET /v1/items/:sku" }
+      - { route: "POST /v1/items/:sku/reservations" }

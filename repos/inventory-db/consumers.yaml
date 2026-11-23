@@ -1,0 +1,15 @@
+# Known callers of inventory-db functions and tables, maintained by hand by the
+# inventory team. The review-guidelines skill reads this file. It can be
+# incomplete or stale; when it disagrees with the code, the code wins.
+database: inventory
+consumers:
+  - repo: inventory-api
+    uses:
+      - { object: "table items (sku, name, weight_value, weight_unit)", at: "src/items.ts:27" }
+      - { object: "function stock_level(p_sku text)", at: "src/items.ts:28" }
+      - { object: "function stock_level(p_sku text)", at: "src/items.ts:48" }
+      - { object: "function reserve_stock(p_sku text, p_qty integer)", at: "src/reservations.ts:8" }
+      - { object: "table items (insert, demo data)", at: "src/dev-seed.ts:14" }
+  - repo: orders-worker
+    uses:
+      - { object: "function reserve_stock(p_sku text, p_qty integer)", at: "src/handler.ts:18" }

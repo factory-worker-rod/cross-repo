@@ -1,0 +1,25 @@
+# Known consumers of @acme/units, maintained by hand by the platform team.
+# The review-guidelines skill reads this file. It can be incomplete or stale;
+# when it disagrees with the code, the code wins.
+package: "@acme/units"
+consumers:
+  - repo: inventory-api
+    range: "^1.4.0"
+    uses:
+      - { symbol: toKg, at: "src/items.ts:37" }
+      - { symbol: StockStatus, at: "src/items.ts:41" }
+  - repo: orders-worker
+    range: "^1.4.0"
+    uses:
+      - { symbol: toKg, at: "src/handler.ts:17" }
+      - { symbol: roundTo, at: "src/handler.ts:22" }
+      - { symbol: isMassUnit, at: "src/message.ts:25" }
+  - repo: pricing-job
+    range: "^1.4.0"
+    uses:
+      - { symbol: formatWeight, at: "src/price-list.ts:22" }
+  - repo: reports-scraper
+    range: "^1.2.0"
+    uses:
+      - { symbol: formatWeight, at: "src/report.ts:8" }
+      - { symbol: roundTo, at: "src/report.ts:8" }
