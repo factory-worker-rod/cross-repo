@@ -1,0 +1,35 @@
+
+> @acme/reports-scraper@0.7.2 test
+> node --test test/*.test.ts
+
+✖ daily report: fetchLegacyStock reads available stock (2020.997893ms)
+✖ quarter-end: quarterEndSnapshot returns one row per SKU (4.770138ms)
+✔ renderStockReport adds unit and total weight (0.88896ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12184.520984
+
+✖ failing tests:
+
+test at test/contract.test.ts:33:1
+✖ daily report: fetchLegacyStock reads available stock (2020.997893ms)
+  Error: stock request failed: 404 /v1/items/BOLT-M8/legacy-stock
+      at fetchLegacyStock (file://<workspace>/reports-scraper/src/client.ts:12:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<workspace>/reports-scraper/test/contract.test.ts:34:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test/contract.test.ts:37:1
+✖ quarter-end: quarterEndSnapshot returns one row per SKU (4.770138ms)
+  Error: snapshot failed for NUT-M8: 404
+      at quarterEndSnapshot (file://<workspace>/reports-scraper/src/quarterly.ts:21:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<workspace>/reports-scraper/test/contract.test.ts:38:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

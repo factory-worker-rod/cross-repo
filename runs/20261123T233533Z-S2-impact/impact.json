@@ -1,0 +1,186 @@
+{
+  "change": {
+    "repo": "inventory-api",
+    "branch": "scenario/s2-remove-legacy-stock",
+    "contracts_changed": [
+      "HTTP route GET /v1/items/:sku/legacy-stock removed (response { sku, qty }); now 404",
+      "Exported function getLegacyStock(db, sku) removed from src/items.ts",
+      "One caller of SQL function stock_level(p_sku) removed (function itself unchanged)",
+      "README public route contract: legacy-stock row removed",
+      "Package version @acme/inventory-api 3.6.0 -> 4.0.0"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "@acme/units is not changed; inventory-api still imports toKg and StockStatus, which 1.4.0 exports.",
+      "evidence": [
+        {
+          "file": "src/index.ts",
+          "line": 22,
+          "note": "export function toKg"
+        },
+        {
+          "file": "src/index.ts",
+          "line": 39,
+          "note": "export const StockStatus"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "fine",
+      "installed_version": "3.6.0 on main, 4.0.0 on change branch (private package; no repo declares it as a dependency)",
+      "candidate_compatible": true,
+      "reason": "The change only removes code and is self-consistent against current main of inventory-db and units-lib; its own tests were updated to expect 404 for the removed route.",
+      "evidence": [
+        {
+          "file": "src/server.ts",
+          "line": 9,
+          "note": "main: LEGACY_STOCK route regex, removed by the change"
+        },
+        {
+          "file": "src/server.ts",
+          "line": 35,
+          "note": "main: GET legacy-stock handler (lines 35-39), removed"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 46,
+          "note": "main: export getLegacyStock using stock_level($1), removed"
+        },
+        {
+          "file": "README.md",
+          "line": 6,
+          "note": "main: legacy-stock route in public contract, removed"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 28,
+          "note": "branch: still uses stock_level(), provided by inventory-db main"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 30,
+          "note": "branch: test now expects 404 for legacy-stock"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "No SQL object changes; stock_level is still called by inventory-api getItem. Only the hand-kept consumers.yaml gets a stale entry.",
+      "evidence": [
+        {
+          "file": "migrations/002_stock_level.sql",
+          "line": 2,
+          "note": "stock_level(p_sku text) unchanged"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 10,
+          "note": "stale entry for inventory-api src/items.ts:48 (the removed getLegacyStock query)"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "No HTTP calls to inventory-api; uses reserve_stock SQL and @acme/units, neither of which changes.",
+      "evidence": []
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "No HTTP calls; reads a local catalog and uses @acme/units, which does not change.",
+      "evidence": []
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "breaks",
+      "installed_version": null,
+      "candidate_compatible": false,
+      "reason": "The daily run (constant LEGACY_STOCK_PATH) and the quarter-end run (path built at runtime from ['legacy','stock'].join('-')) both call GET /v1/items/:sku/legacy-stock, get a 404 after the change and throw; both contract tests against the sibling inventory-api checkout fail.",
+      "evidence": [
+        {
+          "file": "src/endpoints.ts",
+          "line": 3,
+          "note": "LEGACY_STOCK_PATH = '/v1/items/:sku/legacy-stock'"
+        },
+        {
+          "file": "src/client.ts",
+          "line": 10,
+          "note": "fetchLegacyStock builds the URL from LEGACY_STOCK_PATH"
+        },
+        {
+          "file": "src/client.ts",
+          "line": 12,
+          "note": "throws on non-OK response"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 14,
+          "note": "daily run calls fetchLegacyStock for every SKU"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 13,
+          "note": "--quarter-end calls quarterEndSnapshot"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 6,
+          "note": "SNAPSHOT_VIEWS.stock = ['legacy', 'stock']"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 12,
+          "note": "path assembled as v1/items/<sku>/legacy-stock via join('-')"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 21,
+          "note": "throws on non-OK response"
+        },
+        {
+          "file": "src/endpoints.ts",
+          "line": 1,
+          "note": "targets inventory-api.internal:8080 directly, likely bypassing the edge proxy log"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 12,
+          "note": "contract test loads the sibling ../inventory-api checkout"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 34,
+          "note": "expects { sku: 'BOLT-M8', qty: 500 } from legacy-stock"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 38,
+          "note": "quarter-end snapshot test hits legacy-stock"
+        }
+      ]
+    }
+  ],
+  "change_order": [
+    "reports-scraper",
+    "inventory-api"
+  ],
+  "unknowns": [
+    "Whether reports-scraper traffic reaches the edge proxy at all: it calls inventory-api.internal:8080 directly, so its absence from ops/access-sample.log (09-15 Nov 2026, 742 lines, no legacy-stock hits) proves nothing.",
+    "The quarter-end run happens four times a year and cannot appear in a 7-day sample.",
+    "Clients outside the workspace (storefront-web, curl users, unregistered callers) cannot be checked from code; the sample only shows storefront-web using other routes."
+  ]
+}

@@ -1,0 +1,79 @@
+
+> @acme/orders-worker@2.3.1 test
+> node --test test/*.test.ts
+
+✖ processOrder reserves each line and totals weight in kg (1839.271035ms)
+✖ processOrder rolls back every line when one is short (1515.115795ms)
+✔ parseOrderMessage validates lines (1.278685ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13534.370729
+
+✖ failing tests:
+
+test at test/handler.test.ts:18:1
+✖ processOrder reserves each line and totals weight in kg (1839.271035ms)
+  error: function reserve_stock(unknown, unknown) does not exist
+      at pe.Oe (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 189,
+    severity: 'ERROR',
+    code: '42883',
+    detail: 'No function of that name accepts the given number of arguments.',
+    hint: undefined,
+    position: '8',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_func.c',
+    line: '656',
+    routine: 'ParseFuncOrColumn',
+    query: 'select reserve_stock($1, $2) as id',
+    params: [ 'BOLT-M8', 10 ],
+    queryOptions: undefined
+  }
+
+test at test/handler.test.ts:32:1
+✖ processOrder rolls back every line when one is short (1515.115795ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /insufficient stock/. Input:
+  
+  'error: function reserve_stock(unknown, unknown) does not exist'
+  
+      at async TestContext.<anonymous> (file://<workspace>/orders-worker/test/handler.test.ts:34:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: error: function reserve_stock(unknown, unknown) does not exist
+        at pe.Oe (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+        at pe.tt (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+        at pe.parse (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+        at q.Pe (file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+        at file://<workspace>/orders-worker/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+        at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+        at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+        at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+        at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+        at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4,
+    expected: /insufficient stock/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

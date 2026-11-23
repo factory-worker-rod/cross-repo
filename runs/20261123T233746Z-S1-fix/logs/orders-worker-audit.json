@@ -1,0 +1,72 @@
+{
+  "available": true,
+  "toolCalls": 13,
+  "byTool": {
+    "Script": 2,
+    "Read": 4,
+    "Grep": 1,
+    "Execute": 3,
+    "Edit": 3
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const paths = ['<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff','<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/package.json','<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/src/handler.ts','<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/test/handler.test.ts'];\\nconst results = await Promise.allSettled(paths.map((file_path) => tools.Read({ file_path })));\\nresults.forEach((r, i) => text(`## ${paths[i]}\\\\n${r.status === "
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/package.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/src/handler.ts\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/test/handler.test.ts\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|@acme/units\",\"path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker\",\"glob_pattern\":\"!node_modules/**\",\"output_mode\":\"content\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const dir = '<tmp>/crlab-fix-S1-Wiw5eT/orders-worker';\\nconst inst = await tools.Execute({summary:'Install candidate units 2.0.0', command:`cd ${dir} && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" 2>&1 | tail -5; node -p \\\"require('./node_modules/@acme/units/package.json').version\\\"`, riskLevel:'medium', timeout:120});\\ntext(inst);\\nawait tools.Edit({file_path:`${di"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Install candidate units 2.0.0\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/orders-worker && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" 2>&1 | tail -5; node -p \\\"require('./node_modules/@acme/units/package.json').version\\\"\",\"riskLevel\":\"medium\",\"timeout\":120}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/package.json\",\"old_str\":\"\\\"@acme/units\\\": \\\"^1.4.0\\\"\",\"new_str\":\"\\\"@acme/units\\\": \\\"^2.0.0\\\"\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/src/handler.ts\",\"old_str\":\"import { roundTo, toKg } from '@acme/units';\",\"new_str\":\"import { convert, roundTo } from '@acme/units';\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/orders-worker/src/handler.ts\",\"old_str\":\"toKg(line.weight, line.unit)\",\"new_str\":\"convert(line.weight, { from: line.unit, to: 'kg' })\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run test suite\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/orders-worker && npm test 2>&1\",\"riskLevel\":\"medium\",\"timeout\":180}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show diff and status\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/orders-worker && git status --short && git diff\",\"riskLevel\":\"low\"}"
+    }
+  ]
+}

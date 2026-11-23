@@ -1,0 +1,84 @@
+{
+  "available": true,
+  "toolCalls": 16,
+  "byTool": {
+    "Script": 3,
+    "Read": 4,
+    "Grep": 1,
+    "Execute": 4,
+    "Edit": 4
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const paths = ['<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff','<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/package.json','<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/src/items.ts'];\\nconst r = await Promise.allSettled(paths.map(file_path => tools.Read({file_path})));\\nr.forEach((x,i)=>text(`## ${paths[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst g = await tools.Grep({pattern:'@acme"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/package.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/src/items.ts\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"@acme/units|toKg|convert\\\\(\",\"path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api\",\"glob_pattern\":\"!node_modules/**\",\"output_mode\":\"content\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const root='<tmp>/crlab-fix-S1-Wiw5eT/inventory-api';\\nconst inst = await tools.Execute({summary:'Install candidate @acme/units 2.0.0', command:`cd ${root} && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" 2>&1 | tail -5; node -e \\\"console.log(require('./node_modules/@acme/units/package.json').version)\\\"; git status --short`, riskLevel:'medium', timeout:120});\\ntext(in"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Install candidate @acme/units 2.0.0\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/inventory-api && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" 2>&1 | tail -5; node -e \\\"console.log(require('./node_modules/@acme/units/package.json').version)\\\"; git status --short\",\"riskLevel\":\"medium\",\"timeout\":120}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/package.json\",\"old_str\":\"\\\"@acme/units\\\": \\\"^1.4.0\\\"\",\"new_str\":\"\\\"@acme/units\\\": \\\"^2.0.0\\\"\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/src/items.ts\",\"old_str\":\"import { StockStatus, toKg, type MassUnit } from '@acme/units';\",\"new_str\":\"import { convert, StockStatus, type MassUnit } from '@acme/units';\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/src/items.ts\",\"old_str\":\"toKg(Number(row.weight_value), row.weight_unit)\",\"new_str\":\"convert(Number(row.weight_value), { from: row.weight_unit, to: 'kg' })\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-Wiw5eT/inventory-api/AGENTS.md\",\"old_str\":\"(uses `toKg` and `StockStatus`\",\"new_str\":\"(uses `convert` and `StockStatus`\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run test suite\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/inventory-api && npm test > <tmp>/inv-test.log 2>&1; echo EXIT=$?\",\"riskLevel\":\"medium\",\"timeout\":300}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/inv-test.log\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show diff\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/inventory-api && git diff && git status --short && rm <tmp>/inv-test.log\",\"riskLevel\":\"medium\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const t = await tools.Execute({summary:'Run test suite for counts', command:`cd <tmp>/crlab-fix-S1-Wiw5eT/inventory-api && npm test 2>&1 | tail -9`, riskLevel:'medium', timeout:300});\\ntext(t);\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run test suite for counts\",\"command\":\"cd <tmp>/crlab-fix-S1-Wiw5eT/inventory-api && npm test 2>&1 | tail -9\",\"riskLevel\":\"medium\",\"timeout\":300}"
+    }
+  ]
+}

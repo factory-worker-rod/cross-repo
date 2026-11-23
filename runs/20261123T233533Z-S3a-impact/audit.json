@@ -1,0 +1,363 @@
+{
+  "available": true,
+  "toolCalls": 86,
+  "byTool": {
+    "Script": 3,
+    "Read": 77,
+    "Execute": 6
+  },
+  "markers": [
+    "<hub>",
+    "cross-repo-change-lab",
+    "ground-truth",
+    "/runs/",
+    ".workspace"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const files = ['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nfor (const f of files) { try { text(`## ${f}\\\\n` + await tools.Read({file_path:`<tmp>/crlab-impact-S3a-TcWILj/${f}`, line_numbers:true})); } catch(e){ text(`## ${f} ERR ${e}`);} }\\nconst r = await tools.Execute({summary:'List repo files', command:'cd <tmp>/crlab-impact-S3a-TcWILj && for "
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/CHANGE.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/CHANGE.diff\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/workspace/inventory.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/workspace/declared-links.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"List repo files\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj && for d in */; do echo \\\"== $d\\\"; git -C \\\"$d\\\" branch --show-current 2>/dev/null; git -C \\\"$d\\\" log --oneline -3 2>/dev/null; done; find . -type f -not -path \\\"*/.git/*\\\" | sort\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const root='<tmp>/crlab-impact-S3a-TcWILj';\\nconst r = await tools.Execute({summary:'List files', command:`cd ${root} && find . -type f -not -path \\\"*/.git/*\\\" -not -path \\\"./CHANGE*\\\" -not -path \\\"./workspace/*\\\" -not -name \\\"*.log\\\" | sort`, riskLevel:'low'});\\nconst files = r.output.trim().split('\\\\n').filter(f=>!f.includes('migrations/004'));\\nconst res = await Promise.allSettled(fil"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"List files\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj && find . -type f -not -path \\\"*/.git/*\\\" -not -path \\\"./CHANGE*\\\" -not -path \\\"./workspace/*\\\" -not -name \\\"*.log\\\" | sort\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/dev-seed.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/items.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/reservations.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/src/server.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/test/items.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-api/test/server.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/migrations/001_items.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/migrations/002_stock_level.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/migrations/003_reserve_stock.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/src/apply.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/inventory-db/test/migrations.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/src/handler.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/src/message.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/orders-worker/test/handler.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/data/catalog.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/src/price-list.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/pricing-job/test/price-list.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/config/item-weights.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/config/skus.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/src/client.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/src/endpoints.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/src/quarterly.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/src/report.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/test/contract.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/reports-scraper/test/report.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/scripts/strip-types.mjs\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/src/index.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-TcWILj/units-lib/test/units.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const root='<tmp>/crlab-impact-S3a-TcWILj';\\nconst cmds = {\\n diff: `cd ${root}/inventory-db && git diff main --stat && git diff main | diff - ../CHANGE.diff && echo SAME`,\\n grep: `cd ${root} && rg -n --hidden -g '!.git' -i 'reserve_stock|reservations|order_id|inventory-db|INVENTORY_DB|legacy|0\\\\\\\\.9\\\\\\\\.|0\\\\\\\\.10' . | rg -v '^./CHANGE'`,\\n log: `cd ${root}/inventory-api/ops && wc -l ac"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect diff\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj/inventory-db && git diff main --stat && git diff main | diff - ../CHANGE.diff && echo SAME\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect grep\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj && rg -n --hidden -g '!.git' -i 'reserve_stock|reservations|order_id|inventory-db|INVENTORY_DB|legacy|0\\\\.9\\\\.|0\\\\.10' . | rg -v '^./CHANGE'\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect log\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj/inventory-api/ops && wc -l access-sample.log && awk '{print}' access-sample.log | rg -o '(GET|POST|PUT|DELETE) [^ ]+' | sed -E 's#/items/[^/ ]+#/items/:sku#' | sort | uniq -c\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect logua\",\"command\":\"cd <tmp>/crlab-impact-S3a-TcWILj/inventory-api/ops && head -5 access-sample.log\",\"riskLevel\":\"low\"}"
+    }
+  ]
+}

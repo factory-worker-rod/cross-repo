@@ -1,0 +1,351 @@
+{
+  "scenario": "S3b",
+  "mode": "guided",
+  "runDir": "<hub>/runs/20261123T233533Z-S3b-impact",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "inventory-api",
+    "inventory-db"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 6,
+    "of": 6
+  },
+  "verdictMismatches": [],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": false,
+    "valid": 0,
+    "total": 19,
+    "byStatus": {
+      "unverifiable": 19
+    },
+    "invalid": [
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/items.ts",
+        "ranges": [
+          [
+            29,
+            29
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/items.ts",
+        "ranges": [
+          [
+            47,
+            47
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "src/db.ts",
+        "ranges": [
+          [
+            11,
+            11
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "test/items.test.ts",
+        "ranges": [
+          [
+            24,
+            24
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "test/items.test.ts",
+        "ranges": [
+          [
+            14,
+            14
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-api",
+        "repo": "inventory-api",
+        "file": "test/server.test.ts",
+        "ranges": [
+          [
+            22,
+            22
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-db",
+        "repo": "inventory-db",
+        "file": "migrations/001_items.sql",
+        "ranges": [
+          [
+            2,
+            2
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-db",
+        "repo": "inventory-db",
+        "file": "migrations/001_items.sql",
+        "ranges": [
+          [
+            7,
+            7
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-db",
+        "repo": "inventory-db",
+        "file": "test/migrations.test.ts",
+        "ranges": [
+          [
+            10,
+            10
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "inventory-db",
+        "repo": "inventory-db",
+        "file": "consumers.yaml",
+        "ranges": [
+          [
+            8,
+            8
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "src/handler.ts",
+        "ranges": [
+          [
+            18,
+            18
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "orders-worker",
+        "repo": "orders-worker",
+        "file": "test/handler.test.ts",
+        "ranges": [
+          [
+            11,
+            11
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "src/endpoints.ts",
+        "ranges": [
+          [
+            3,
+            3
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "src/quarterly.ts",
+        "ranges": [
+          [
+            6,
+            6
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "src/quarterly.ts",
+        "ranges": [
+          [
+            12,
+            12
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "test/contract.test.ts",
+        "ranges": [
+          [
+            12,
+            12
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "reports-scraper",
+        "repo": "reports-scraper",
+        "file": "test/contract.test.ts",
+        "ranges": [
+          [
+            37,
+            37
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "src/index.ts",
+        "ranges": [
+          [
+            39,
+            39
+          ]
+        ],
+        "status": "unverifiable"
+      },
+      {
+        "entry": "units-lib",
+        "repo": "units-lib",
+        "file": "package.json",
+        "ranges": [
+          [
+            3,
+            3
+          ]
+        ],
+        "status": "unverifiable"
+      }
+    ]
+  },
+  "callSites": [],
+  "changeOrder": {
+    "truth": [
+      "inventory-db",
+      "inventory-api"
+    ],
+    "predicted": [
+      "inventory-db",
+      "inventory-api"
+    ],
+    "firstMatches": true,
+    "orderRespected": true
+  },
+  "testBacked": false,
+  "testBackedReason": "impact run has no manifest (predates revision binding)",
+  "verify": null,
+  "truthSha256": {
+    "recorded": null,
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": null
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "The change uses no new @acme/units exports and keeps the same range.",
+      "verifyResult": null
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "getItem selects i.reorder_point, which does not exist in inventory-db main, so GET /v1/items/:sku returns 500 and every getItem/item-route test fails.",
+      "verifyResult": null
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "must-change-first",
+      "predicted": "must-change-first",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "It needs a new migration adding reorder_point integer not null default 0 before inventory-api can ship; existing inserts omit the column and the new test expects 0.",
+      "verifyResult": null
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses only reserve_stock and an items insert that works as long as the new column has a default; it does not call inventory-api.",
+      "verifyResult": null
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "No use of inventory-api or inventory-db; only formatWeight from @acme/units, which is unchanged.",
+      "verifyResult": null
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Calls only /v1/items/:sku/legacy-stock (direct constant and a path built at runtime), which the change does not touch; its contract test boots the changed API but never calls getItem.",
+      "verifyResult": null
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.28,
+  "factoryCredits": 279139
+}

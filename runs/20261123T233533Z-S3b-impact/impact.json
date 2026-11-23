@@ -1,0 +1,174 @@
+{
+  "change": {
+    "repo": "inventory-api",
+    "branch": "scenario/s3b-reorder-point",
+    "contracts_changed": [
+      "HTTP GET /v1/items/:sku response: adds reorderPoint (number) and needsReorder (boolean)",
+      "Exported TypeScript interface Item in src/items.ts: adds reorderPoint and needsReorder",
+      "New dependency on database column items.reorder_point (read in getItem SQL), not provided by inventory-db main",
+      "inventory-api package version 3.6.0 -> 3.7.0"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "inventory-api",
+      "verdict": "breaks",
+      "installed_version": "itself 3.6.0 -> 3.7.0; inventory-db main (0.9.0) migrations via sibling checkout; @acme/units ^1.4.0",
+      "candidate_compatible": false,
+      "reason": "getItem selects i.reorder_point, which does not exist in inventory-db main, so GET /v1/items/:sku returns 500 and every getItem/item-route test fails.",
+      "evidence": [
+        {
+          "file": "src/items.ts",
+          "line": 29,
+          "note": "select ... i.reorder_point from items i"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 47,
+          "note": "needsReorder derived from row.reorder_point"
+        },
+        {
+          "file": "src/db.ts",
+          "line": 11,
+          "note": "tests apply migrations from ../inventory-db/src/apply.ts"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 24,
+          "note": "new test expects reorderPoint 0 / needsReorder; fails with missing column"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 14,
+          "note": "existing getItem tests also hit the failing query"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 22,
+          "note": "GET /v1/items/:sku expects 200, would get 500"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-db",
+      "verdict": "must-change-first",
+      "installed_version": "0.9.0 (main; items table has no reorder_point)",
+      "candidate_compatible": false,
+      "reason": "It needs a new migration adding reorder_point integer not null default 0 before inventory-api can ship; existing inserts omit the column and the new test expects 0.",
+      "evidence": [
+        {
+          "file": "migrations/001_items.sql",
+          "line": 2,
+          "note": "create table items: no reorder_point column"
+        },
+        {
+          "file": "migrations/001_items.sql",
+          "line": 7,
+          "note": "last stock column is qty_on_hand; nothing else follows except updated_at"
+        },
+        {
+          "file": "test/migrations.test.ts",
+          "line": 10,
+          "note": "insert into items omits reorder_point, so the column needs a default"
+        },
+        {
+          "file": "consumers.yaml",
+          "line": 8,
+          "note": "records inventory-api reading items (sku, name, weight_value, weight_unit); needs updating"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "fine",
+      "installed_version": "inventory-db main via sibling checkout; @acme/units ^1.4.0",
+      "candidate_compatible": true,
+      "reason": "Uses only reserve_stock and an items insert that works as long as the new column has a default; it does not call inventory-api.",
+      "evidence": [
+        {
+          "file": "src/handler.ts",
+          "line": 18,
+          "note": "select reserve_stock($1, $2), unchanged"
+        },
+        {
+          "file": "test/handler.test.ts",
+          "line": 11,
+          "note": "insert into items without reorder_point; needs a column default"
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "fine",
+      "installed_version": "@acme/units ^1.4.0 (not affected)",
+      "candidate_compatible": true,
+      "reason": "No use of inventory-api or inventory-db; only formatWeight from @acme/units, which is unchanged.",
+      "evidence": []
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "fine",
+      "installed_version": "HTTP client of inventory-api, no version range (INVENTORY_API_URL); @acme/units ^1.2.0",
+      "candidate_compatible": true,
+      "reason": "Calls only /v1/items/:sku/legacy-stock (direct constant and a path built at runtime), which the change does not touch; its contract test boots the changed API but never calls getItem.",
+      "evidence": [
+        {
+          "file": "src/endpoints.ts",
+          "line": 3,
+          "note": "LEGACY_STOCK_PATH = '/v1/items/:sku/legacy-stock'"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 6,
+          "note": "['legacy','stock'] joined into the legacy-stock segment at runtime"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 12,
+          "note": "builds /v1/items/<sku>/legacy-stock"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 12,
+          "note": "loads the real inventory-api from the sibling checkout"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 37,
+          "note": "quarter-end test exercises the legacy-stock route only"
+        }
+      ]
+    },
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": "1.4.0; inventory-api declares ^1.4.0 (unchanged)",
+      "candidate_compatible": true,
+      "reason": "The change uses no new @acme/units exports and keeps the same range.",
+      "evidence": [
+        {
+          "file": "src/index.ts",
+          "line": 39,
+          "note": "StockStatus, still used unchanged by inventory-api src/items.ts:2"
+        },
+        {
+          "file": "package.json",
+          "line": 3,
+          "note": "version 1.4.0 satisfies inventory-api's ^1.4.0"
+        }
+      ]
+    }
+  ],
+  "change_order": [
+    "inventory-db",
+    "inventory-api"
+  ],
+  "unknowns": [
+    "Whether the production database already has items.reorder_point (migrations outside the repo)",
+    "Intended type and default for reorder_point (inferred integer, default 0 from the new test)",
+    "Whether storefront-web (outside the workspace) rejects unknown response fields",
+    "Identity of the curl/8.5.0 client at 10.20.9.15 calling GET /v1/items/:sku, not listed in consumers.yaml",
+    "Clients the 7-day access log sample does not show (for example the quarter-end reports-scraper run)",
+    "Runtime deploy ordering between the database migration and the inventory-api rollout"
+  ]
+}

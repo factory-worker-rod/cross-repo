@@ -1,0 +1,54 @@
+{
+  "scenario": "S1",
+  "verifiedAt": "2026-11-23T23:40:06.883Z",
+  "repos": [
+    {
+      "repo": "inventory-api",
+      "branch": "fix/S1-inventory-api",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "orders-worker",
+      "branch": "fix/S1-orders-worker",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "pricing-job",
+      "branch": "fix/S1-pricing-job",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "reports-scraper",
+      "branch": "fix/S1-reports-scraper",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    }
+  ]
+}

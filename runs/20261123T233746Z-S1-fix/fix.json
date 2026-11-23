@@ -1,0 +1,159 @@
+{
+  "scenario": "S1",
+  "startedAt": "2026-11-23T23:37:46.667Z",
+  "totalMinutes": 3.36,
+  "droidVersion": "1.18.0",
+  "verifyUsed": "runs/20261123T232950Z-S1-verify",
+  "fixRoot": "<tmp>/crlab-fix-S1-Wiw5eT",
+  "fixes": [
+    {
+      "repo": "inventory-api",
+      "branch": "fix/S1-inventory-api",
+      "reason": "tests failed on candidate",
+      "exitCode": 0,
+      "isError": false,
+      "minutes": 1.52,
+      "numTurns": 17,
+      "sessionId": "139d558b-f680-4307-8ad2-afcf207d0988",
+      "model": "claude-opus-5-5",
+      "reasoningEffort": "high",
+      "autonomyMode": "auto-medium",
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2051,
+        "cache_read_input_tokens": 116293,
+        "cache_creation_input_tokens": 41909,
+        "factory_credits": 109548,
+        "thinking_tokens": 181,
+        "ttft_ms": 3996
+      },
+      "factoryCredits": 109548,
+      "finalMessage": "inventory-api now runs on `@acme/units` 2.0.0, and `npm test` passes: 10 tests, 10 pass, 0 fail.\n\nI installed the candidate from the workspace feed with `npm install --no-save \"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\"`, and `node_modules` now reports version 2.0.0.\n\n**Files changed**\n- **`package.json`**: the `@acme/units` range changed from `^1.4.0` to `^2.0.0`, so it accepts the new major version.\n- **`src/items.ts`**: this was the only place that used the removed `toKg`. The import is now `convert`, and `weightKg` is computed with `convert(Number(row.weight_value), { from: row.weight_unit, to: 'kg' })`. Behaviour is the same, as the producer diff shows:\n  - The new function multiplies by the same per-unit factor and then divides by the kg factor, which is 1, so the values do not change.\n  - An unknown unit still throws `RangeError` with the same message.\n- **`AGENTS.md`**: the layout note now names `convert` instead of `toKg`, so the docs match the code.\n\nNo test files needed changes, because none of them call `toKg` directly. They failed before only because `src/items.ts` could not import it. No HTTP routes or response fields changed, so nothing needs announcing to the clients in `consumers.yaml`.\n\nNothing is committed or pushed.",
+      "commit": "4bd1759",
+      "filesChanged": [
+        "AGENTS.md",
+        "package.json",
+        "src/items.ts"
+      ],
+      "auditFlagged": 0,
+      "postFix": "pass",
+      "checker": "approve"
+    },
+    {
+      "repo": "orders-worker",
+      "branch": "fix/S1-orders-worker",
+      "reason": "tests failed on candidate",
+      "exitCode": 0,
+      "isError": false,
+      "minutes": 0.96,
+      "numTurns": 14,
+      "sessionId": "fe9aff0f-6d5a-479a-89ca-7f0649d1a807",
+      "model": "claude-opus-5-5",
+      "reasoningEffort": "high",
+      "autonomyMode": "auto-medium",
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1533,
+        "cache_read_input_tokens": 88011,
+        "cache_creation_input_tokens": 28300,
+        "factory_credits": 75919,
+        "thinking_tokens": 112,
+        "ttft_ms": 3856.3333333333335
+      },
+      "factoryCredits": 75919,
+      "finalMessage": "orders-worker now builds against `@acme/units` 2.0.0, and `npm test` passes: 3 tests, 3 passed, 0 failed.\n\nI installed the candidate with `npm install --no-save \"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\"`, and `node_modules` now has version 2.0.0.\n\n**Files changed:**\n- **`package.json`:** the `@acme/units` range is now `^2.0.0` (it was `^1.4.0`), so it accepts the candidate.\n- **`src/handler.ts`:** this was the only place that used `toKg`, which 2.0.0 removed. It now imports `convert` and calls `convert(line.weight, { from: line.unit, to: 'kg' })`, the replacement the producer's changelog gives. The results are the same: converting to kg divides by 1, and an unknown unit still throws the same `RangeError`.\n\n**Tests:** I didn't change any. `test/handler.test.ts` failed only because `handler.ts` imported `toKg`; the tests never call it directly. All existing assertions are unchanged, including the 1.481 kg shipping weight.\n\nNothing is committed, as instructed.",
+      "commit": "1090fc0",
+      "filesChanged": [
+        "package.json",
+        "src/handler.ts"
+      ],
+      "auditFlagged": 0,
+      "postFix": "pass",
+      "checker": "approve"
+    },
+    {
+      "repo": "pricing-job",
+      "branch": "fix/S1-pricing-job",
+      "reason": "declared range excludes candidate",
+      "exitCode": 0,
+      "isError": false,
+      "minutes": 0.89,
+      "numTurns": 16,
+      "sessionId": "ec08cc8f-045f-4b33-a433-c95338895a85",
+      "model": "claude-opus-5-5",
+      "reasoningEffort": "high",
+      "autonomyMode": "auto-medium",
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 1943,
+        "cache_read_input_tokens": 167628,
+        "cache_creation_input_tokens": 27822,
+        "factory_credits": 84618,
+        "thinking_tokens": 302,
+        "ttft_ms": 4242.4
+      },
+      "factoryCredits": 84618,
+      "finalMessage": "pricing-job now runs on `@acme/units` 2.0.0, and the only change needed was the version range in `package.json`.\n\n**File changed:** `package.json`. The `@acme/units` range went from `^1.4.0` to `^2.0.0`, so it accepts the candidate. I installed the candidate with `npm install --no-save \"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\"`, and the installed version reports `2.0.0`.\n\n**No code or test changes:** The breaking change in 2.0.0 removes `toKg` in favour of `convert`. This repository never calls `toKg`. It only uses `formatWeight`, which the changelog lists as unchanged, because catalogue weights already arrive in kg.\n\n**Results:**\n- `npm test`: 2 passed, 0 failed.\n- `node src/main.ts` prints the full price list against 2.0.0. For example, \"Steel bracket, 200 mm (0.68 kg)\" is priced at 14.50 and \"Mounting plate (2.20 kg)\" at 39.00.\n\nNothing was committed or pushed.",
+      "commit": "16ef1d5",
+      "filesChanged": [
+        "package.json"
+      ],
+      "auditFlagged": 0,
+      "postFix": "pass",
+      "checker": "approve"
+    },
+    {
+      "repo": "reports-scraper",
+      "branch": "fix/S1-reports-scraper",
+      "reason": "declared range excludes candidate",
+      "exitCode": 0,
+      "isError": false,
+      "minutes": 0.9,
+      "numTurns": 14,
+      "sessionId": "e28d5233-79a0-45e4-995c-d085638b5e72",
+      "model": "claude-opus-5-5",
+      "reasoningEffort": "high",
+      "autonomyMode": "auto-medium",
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1537,
+        "cache_read_input_tokens": 87880,
+        "cache_creation_input_tokens": 27640,
+        "factory_credits": 74620,
+        "thinking_tokens": 149,
+        "ttft_ms": 5703
+      },
+      "factoryCredits": 74620,
+      "finalMessage": "The repository now runs on `@acme/units` 2.0.0, and the only file I changed is `package.json`. The existing tests pass: 3 passed, 0 failed.\n\n- **`package.json`:** I changed the declared range from `^1.2.0` to `^2.0.0` so it accepts the candidate. I installed the candidate with `npm install --no-save \"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\"`, and `node_modules` now resolves to version 2.0.0.\n- **Code:** No change was needed. Nothing in this repo calls `toKg`, the function 2.0.0 removes. `src/report.ts` only uses `formatWeight` and `roundTo`, and the 2.0.0 changelog says those are unchanged.\n- **Tests:** No change was needed, because none of them use the changed function. The suite covers the daily fetch, the quarter-end snapshot (both against the real sibling inventory-api) and `renderStockReport`.\n\nNothing is committed or pushed.",
+      "commit": "ce9361d",
+      "filesChanged": [
+        "package.json"
+      ],
+      "auditFlagged": 0,
+      "postFix": "pass",
+      "checker": "approve"
+    }
+  ],
+  "checker": {
+    "exitCode": 0,
+    "minutes": 1.02,
+    "sessionId": "373d79f9-8223-43e3-a75e-cb53b4b7f3df",
+    "model": "claude-opus-5-5",
+    "reasoningEffort": "high",
+    "autonomyMode": "auto-low",
+    "usage": {
+      "input_tokens": 16,
+      "output_tokens": 5431,
+      "cache_read_input_tokens": 177104,
+      "cache_creation_input_tokens": 40308,
+      "factory_credits": 138260,
+      "thinking_tokens": 1407,
+      "ttft_ms": 2679.2
+    },
+    "factoryCredits": 138260,
+    "parseError": null,
+    "auditFlagged": 0,
+    "cleanCopy": "<tmp>/crlab-check-S1-Qny8lK"
+  },
+  "totalCredits": 482965
+}

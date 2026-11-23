@@ -1,0 +1,13 @@
+diff --git a/package.json b/package.json
+index d8b9479..6124310 100644
+--- a/package.json
++++ b/package.json
+@@ -10,7 +10,7 @@
+     "test": "node --test test/*.test.ts"
+   },
+   "dependencies": {
+-    "@acme/units": "^1.4.0"
++    "@acme/units": "^2.0.0"
+   },
+   "engines": {
+     "node": ">=24"

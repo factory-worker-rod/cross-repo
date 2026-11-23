@@ -1,0 +1,555 @@
+{
+  "available": true,
+  "toolCalls": 134,
+  "byTool": {
+    "Script": 5,
+    "Read": 124,
+    "Execute": 5
+  },
+  "markers": [
+    "<hub>",
+    "cross-repo-change-lab",
+    "ground-truth",
+    "/runs/",
+    ".workspace"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3b-7EFDx6';\\nconst files=['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst r=await Promise.allSettled(files.map(f=>tools.Read({file_path:`${base}/${f}`})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:x.reason}`));\\nconst ls=await tools.Execute({command:`cd ${base} && for d in */; d"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/CHANGE.md\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/workspace/inventory.yaml\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-impact-S3b-7EFDx6 && for d in */; do echo \\\"== $d\\\"; git -C $d branch --show-current 2>/dev/null; git -C $d log --oneline -3 2>/dev/null; done; find . -path '*/.git' -prune -o -type f -print | sort\",\"riskLevel\":\"low\",\"summary\":\"List repos and files\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3b-7EFDx6';\\nconst out=await tools.Execute({command:`cd ${base} && find . -path '*/.git' -prune -o -path ./CHANGE.diff -prune -o -type f -print | sort`,riskLevel:'low',summary:'List files'});\\nconst files=out.output.trim().split('\\\\n').filter(f=>!f.startsWith('./workspace')&&!f.startsWith('./CHANGE'));\\nconst r=await Promise.allSettled(files.map(f=>tools.R"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-impact-S3b-7EFDx6 && find . -path '*/.git' -prune -o -path ./CHANGE.diff -prune -o -type f -print | sort\",\"riskLevel\":\"low\",\"summary\":\"List files\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/ops/access-sample.log\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/dev-seed.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/items.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/reservations.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/server.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/test/items.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/test/server.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/001_items.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/002_stock_level.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/003_reserve_stock.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/src/apply.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/test/migrations.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/handler.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/message.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/test/handler.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/data/catalog.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/src/price-list.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/test/price-list.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/config/item-weights.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/config/skus.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/client.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/endpoints.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/quarterly.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/report.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/test/contract.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/test/report.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/.factory/skills/review-guidelines/SKILL.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/.gitignore\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/.npmrc\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/scripts/strip-types.mjs\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/src/index.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/test/units.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3b-7EFDx6';\\nconst out=await tools.Execute({command:`cd ${base} && find inventory-api inventory-db orders-worker reports-scraper -path '*/.git' -prune -o -type f -print | grep -v -e access-sample -e AGENTS.md -e .gitignore -e .npmrc -e SKILL.md | sort`,riskLevel:'low',summary:'List files'});\\nconst files=out.output.trim().split('\\\\n');\\nconst r=await Promi"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-impact-S3b-7EFDx6 && find inventory-api inventory-db orders-worker reports-scraper -path '*/.git' -prune -o -type f -print | grep -v -e access-sample -e AGENTS.md -e .gitignore -e .npmrc -e SKILL.md | sort\",\"riskLevel\":\"low\",\"summary\":\"List files\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/CHANGELOG.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/dev-seed.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/items.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/reservations.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/src/server.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/test/items.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-api/test/server.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/001_items.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/002_stock_level.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/migrations/003_reserve_stock.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/src/apply.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/inventory-db/test/migrations.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/handler.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/src/message.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/orders-worker/test/handler.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/config/item-weights.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/config/skus.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/client.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/endpoints.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/quarterly.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/src/report.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/test/contract.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/reports-scraper/test/report.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3b-7EFDx6';\\nconst files=['units-lib/package.json','units-lib/consumers.yaml','units-lib/src/index.ts','pricing-job/package.json','pricing-job/src/price-list.ts','pricing-job/src/main.ts','pricing-job/README.md'];\\nconst r=await Promise.allSettled(files.map(f=>tools.Read({file_path:`${base}/${f}`,line_numbers:true})));\\nr.forEach((x,i)=>text(`## ${files[i]"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/consumers.yaml\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/units-lib/src/index.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/src/price-list.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-7EFDx6/pricing-job/README.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-impact-S3b-7EFDx6 && rg -n -i --hidden -g '!.git' -g '!access-sample.log' 'reorder|needs_?reorder|/v1/items|inventory-api|items/|getItem|INVENTORY_API|from items|into items|legacy' . ; echo; rg -c 'curl' inventory-api/ops/access-sample.log; rg -v 'storefront-web|kube-probe' inventory-api/ops/access-sample.log | awk '{print $7, $9, $12}' | sort | uniq -c; echo; git -C inve"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3b-7EFDx6';\\nconst g=await tools.Execute({command:`cd ${base} && for d in inventory-db inventory-api orders-worker reports-scraper; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --all --oneline; done; git -C inventory-db grep -n -i reorder $(git -C inventory-db rev-list --all) || echo \\\"no reorder in inventory-db history\\\"`,riskLevel:'low',summary:"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-impact-S3b-7EFDx6 && for d in inventory-db inventory-api orders-worker reports-scraper; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --all --oneline; done; git -C inventory-db grep -n -i reorder $(git -C inventory-db rev-list --all) || echo \\\"no reorder in inventory-db history\\\"\",\"riskLevel\":\"low\",\"summary\":\"Check branches for reorder column\"}"
+    }
+  ]
+}

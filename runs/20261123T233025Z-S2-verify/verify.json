@@ -1,0 +1,123 @@
+{
+  "scenario": "S2",
+  "title": "inventory-api 4.0.0: remove GET /v1/items/:sku/legacy-stock",
+  "producer": "inventory-api",
+  "branch": "scenario/s2-remove-legacy-stock",
+  "candidate": {
+    "branch": "scenario/s2-remove-legacy-stock",
+    "commit": "581a0b8"
+  },
+  "workspace": "<workspace>",
+  "startedAt": "2026-11-23T23:30:25.500Z",
+  "durationMs": 61856,
+  "node": "v24.21.0",
+  "repos": [
+    {
+      "repo": "units-lib",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 267,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/units-lib.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-api",
+      "role": "producer",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 17078,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [
+        "✔ reserve raises InsufficientStockError when stock is short (1372.984464ms)"
+      ],
+      "log": "logs/inventory-api.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-db",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 18078,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-db.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "orders-worker",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 13808,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/orders-worker.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "pricing-job",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 288,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/pricing-job.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "reports-scraper",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "fail",
+      "exitCode": 1,
+      "durationMs": 12276,
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "failingTests": [
+        "daily report: fetchLegacyStock reads available stock",
+        "quarter-end: quarterEndSnapshot returns one row per SKU"
+      ],
+      "errors": [
+        "Error: stock request failed: 404 /v1/items/BOLT-M8/legacy-stock",
+        "Error: snapshot failed for NUT-M8: 404"
+      ],
+      "log": "logs/reports-scraper.log",
+      "expected": "fail",
+      "expectedError": "404",
+      "expectedErrorFound": true,
+      "matchesTruth": true
+    }
+  ],
+  "truthMatch": true
+}
