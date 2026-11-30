@@ -1,0 +1,187 @@
+{
+  "change": {
+    "repo": "inventory-api",
+    "branch": "scenario/s2-remove-legacy-stock",
+    "contracts_changed": [
+      "HTTP route GET /v1/items/:sku/legacy-stock (response { sku, qty }) removed",
+      "Exported function getLegacyStock(db, sku) removed from src/items.ts",
+      "Package version @acme/inventory-api 3.6.0 -> 4.0.0 (major)",
+      "README public route contract table drops the legacy-stock row"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "No @acme/units export is touched; inventory-api still imports StockStatus and toKg under its unchanged ^1.4.0 range.",
+      "evidence": [
+        {
+          "file": "inventory-api/src/items.ts",
+          "line": 2,
+          "note": "inventory-api imports StockStatus, toKg from @acme/units (unchanged)"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "fine",
+      "installed_version": "3.6.0 -> 4.0.0 (carries the change); depends on @acme/units ^1.4.0 and inventory-db main",
+      "candidate_compatible": true,
+      "reason": "The change only removes code; the remaining routes still work against inventory-db main (stock_level unchanged) and units-lib 1.4.0, and the tests were updated to expect a 404.",
+      "evidence": [
+        {
+          "file": "src/server.ts",
+          "line": 8,
+          "note": "Only ITEM and RESERVATIONS route patterns remain"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 28,
+          "note": "getItem still uses stock_level() from inventory-db"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 30,
+          "note": "Test now asserts legacy-stock returns 404"
+        },
+        {
+          "file": "package.json",
+          "line": 3,
+          "note": "version bumped to 4.0.0"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "The removed query used stock_level(), which getItem still uses; no function, table or column changes.",
+      "evidence": [
+        {
+          "file": "migrations/002_stock_level.sql",
+          "line": 2,
+          "note": "stock_level(p_sku) definition, still consumed by inventory-api getItem"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "It calls reserve_stock in inventory-db directly and never calls inventory-api over HTTP.",
+      "evidence": []
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "It reads a local catalogue file and uses only formatWeight from @acme/units; no network calls to inventory-api.",
+      "evidence": []
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "must-change-first",
+      "installed_version": "No version range; calls the live service at INVENTORY_API_URL (default http://inventory-api.internal:8080) and contract-tests against the sibling ../inventory-api checkout",
+      "candidate_compatible": false,
+      "reason": "Both the daily fetch (constant LEGACY_STOCK_PATH) and the quarter-end snapshot (URL built at runtime from ['legacy','stock'].join('-')) call the removed route, so both would throw on a 404, and the contract test fails against the branch. It must move to GET /v1/items/:sku (available -> qty) before the change ships.",
+      "evidence": [
+        {
+          "file": "src/endpoints.ts",
+          "line": 3,
+          "note": "LEGACY_STOCK_PATH = '/v1/items/:sku/legacy-stock'"
+        },
+        {
+          "file": "src/client.ts",
+          "line": 10,
+          "note": "fetchLegacyStock builds URL from LEGACY_STOCK_PATH; line 12 throws on non-2xx"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 6,
+          "note": "SNAPSHOT_VIEWS.stock = ['legacy','stock']"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 12,
+          "note": "Joins segments to /v1/items/<sku>/legacy-stock at runtime"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 21,
+          "note": "Throws 'snapshot failed' on non-2xx"
+        },
+        {
+          "file": "src/main.ts",
+          "line": 12,
+          "note": "Daily run uses fetchLegacyStock; --quarter-end uses quarterEndSnapshot"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 33,
+          "note": "Contract test expects { sku: 'BOLT-M8', qty: 500 } from legacy-stock; fails against the branch"
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 37,
+          "note": "Quarter-end contract test also hits legacy-stock"
+        }
+      ]
+    }
+  ],
+  "change_order": [
+    "reports-scraper",
+    "inventory-api"
+  ],
+  "unknowns": [
+    "consumers.yaml (referenced by inventory-api/AGENTS.md:17 and inventory-db/AGENTS.md:14) is missing from every repo and from git history, and workspace/declared-links.yaml is absent, so clients outside this workspace cannot be ruled out.",
+    "The 7-day access sample (09-15 Nov 2026) shows no reports-scraper daily traffic; whether that job bypasses the edge proxy, is not deployed, or the sample is filtered cannot be told from the code.",
+    "The quarter-end reports-scraper run happens four times a year, so a 7-day sample cannot show it; when the next run happens is a runtime fact.",
+    "The production INVENTORY_API_URL value and how finance triggers --quarter-end are not in the code."
+  ],
+  "_harness": {
+    "mode": "blind",
+    "excluded": [
+      "*/consumers.yaml",
+      "*/.factory/",
+      "workspace/declared-links.yaml"
+    ],
+    "manifest": {
+      "scenario": "S2",
+      "repos": {
+        "units-lib": {
+          "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae"
+        },
+        "inventory-api": {
+          "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0",
+          "branch": {
+            "name": "scenario/s2-remove-legacy-stock",
+            "commit": "d7b09c49e83bc36cc196fdaac8e12f32814a65c2"
+          }
+        },
+        "inventory-db": {
+          "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+        },
+        "orders-worker": {
+          "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+        },
+        "pricing-job": {
+          "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+        },
+        "reports-scraper": {
+          "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+        }
+      }
+    },
+    "truthSha256": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    }
+  }
+}

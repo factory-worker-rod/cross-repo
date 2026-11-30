@@ -1,0 +1,73 @@
+{
+  "scenario": "S2",
+  "kind": "impact",
+  "mode": "blind",
+  "producer": "inventory-api",
+  "branch": "scenario/s2-remove-legacy-stock",
+  "startedAt": "2026-11-30T23:48:35.977Z",
+  "wallMs": 67652,
+  "minutes": 1.13,
+  "droidVersion": "1.23.0",
+  "command": "droid exec -o json -f <clean-copy>.prompt.md --cwd <clean-copy>",
+  "promptSha256": "a8c341775866dd733f493c67c5127f30b63bb5ef098abca419f3add975818e1e",
+  "model": "claude-opus-5-5",
+  "modelSource": "session settings written by droid",
+  "reasoningEffort": "high",
+  "autonomyMode": "auto-low",
+  "exitCode": 0,
+  "isError": false,
+  "durationMs": 64682,
+  "numTurns": 42,
+  "sessionId": "b44d3a51-aea0-4d31-8027-a02abda982ae",
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 6591,
+    "cache_read_input_tokens": 278729,
+    "cache_creation_input_tokens": 58497,
+    "factory_credits": 192049,
+    "thinking_tokens": 840,
+    "ttft_ms": 3140.5
+  },
+  "factoryCredits": 192049,
+  "parseError": null,
+  "excluded": [
+    "*/consumers.yaml",
+    "*/.factory/",
+    "workspace/declared-links.yaml"
+  ],
+  "manifest": {
+    "scenario": "S2",
+    "repos": {
+      "units-lib": {
+        "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae"
+      },
+      "inventory-api": {
+        "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0",
+        "branch": {
+          "name": "scenario/s2-remove-legacy-stock",
+          "commit": "d7b09c49e83bc36cc196fdaac8e12f32814a65c2"
+        }
+      },
+      "inventory-db": {
+        "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+      },
+      "orders-worker": {
+        "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+      },
+      "pricing-job": {
+        "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+      },
+      "reports-scraper": {
+        "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+      }
+    }
+  },
+  "truthSha256": {
+    "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+    "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+    "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+    "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+  },
+  "auditFlagged": 4,
+  "cleanCopyKept": false
+}

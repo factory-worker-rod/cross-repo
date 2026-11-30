@@ -1,0 +1,17 @@
+
+> @acme/inventory-db@0.9.0 test
+> node --test test/*.test.ts
+
+✔ migrations are applied in order (1895.751014ms)
+✔ stock_level reports on hand, reserved and available (1446.688225ms)
+✔ reserve_stock reserves and returns an id (1413.815917ms)
+✔ reserve_stock refuses to over-reserve (1454.296781ms)
+✔ reserve_stock rejects unknown SKUs (1438.753658ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17836.123921

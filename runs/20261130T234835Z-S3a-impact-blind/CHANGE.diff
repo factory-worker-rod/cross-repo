@@ -1,0 +1,94 @@
+diff --git a/README.md b/README.md
+index f054a91..91cf68e 100644
+--- a/README.md
++++ b/README.md
+@@ -5,6 +5,6 @@ Schema and SQL functions for Acme inventory.
+ | Function | Signature | Returns |
+ |---|---|---|
+ | `stock_level` | `(p_sku text)` | `sku, on_hand, reserved, available` |
+-| `reserve_stock` | `(p_sku text, p_qty integer)` | reservation id |
++| `reserve_stock` | `(p_sku text, p_qty integer, p_order_id text)` | reservation id |
+ 
+ `npm test` runs the migrations on PGlite (real Postgres compiled to WASM).
+diff --git a/migrations/004_reservations_order_id.sql b/migrations/004_reservations_order_id.sql
+new file mode 100644
+index 0000000..db2209e
+--- /dev/null
++++ b/migrations/004_reservations_order_id.sql
+@@ -0,0 +1,28 @@
++-- Reservations record the order that holds them, so stock held by cancelled
++-- orders can be released. reserve_stock now requires the order id.
++alter table reservations add column order_id text;
++
++drop function reserve_stock(text, integer);
++
++create function reserve_stock(p_sku text, p_qty integer, p_order_id text)
++returns integer
++language plpgsql
++as $$
++declare
++  v_available integer;
++  v_id integer;
++begin
++  if p_order_id is null or p_order_id = '' then
++    raise exception 'order id is required';
++  end if;
++  select s.available into v_available from stock_level(p_sku) s;
++  if v_available is null then
++    raise exception 'unknown sku %', p_sku;
++  end if;
++  if v_available < p_qty then
++    raise exception 'insufficient stock for %: requested %, available %', p_sku, p_qty, v_available;
++  end if;
++  insert into reservations (sku, qty, order_id) values (p_sku, p_qty, p_order_id) returning id into v_id;
++  return v_id;
++end;
++$$;
+diff --git a/package.json b/package.json
+index 9dc1573..804c46b 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@acme/inventory-db",
+-  "version": "0.9.0",
++  "version": "0.10.0",
+   "private": true,
+   "description": "Schema, migrations and SQL functions for the Acme inventory database.",
+   "type": "module",
+diff --git a/test/migrations.test.ts b/test/migrations.test.ts
+index bbc6f02..1dbe2ef 100644
+--- a/test/migrations.test.ts
++++ b/test/migrations.test.ts
+@@ -25,20 +25,27 @@ test('stock_level reports on hand, reserved and available', async () => {
+   assert.deepEqual(rows, [{ sku: 'BOLT-M8', on_hand: 10, reserved: 0, available: 10 }]);
+ });
+ 
+-test('reserve_stock reserves and returns an id', async () => {
++test('reserve_stock reserves, records the order and returns an id', async () => {
+   const db = await freshDb();
+-  const { rows } = await db.query<{ id: number }>('select reserve_stock($1, $2) as id', ['BOLT-M8', 4]);
++  const { rows } = await db.query<{ id: number }>('select reserve_stock($1, $2, $3) as id', ['BOLT-M8', 4, 'ORD-1']);
+   assert.equal(typeof rows[0].id, 'number');
+   const level = await db.query<{ available: number }>('select available from stock_level($1)', ['BOLT-M8']);
+   assert.equal(level.rows[0].available, 6);
++  const held = await db.query<{ order_id: string }>('select order_id from reservations where id = $1', [rows[0].id]);
++  assert.equal(held.rows[0].order_id, 'ORD-1');
++});
++
++test('reserve_stock requires an order id', async () => {
++  const db = await freshDb();
++  await assert.rejects(db.query('select reserve_stock($1, $2, $3)', ['BOLT-M8', 1, '']), /order id is required/);
+ });
+ 
+ test('reserve_stock refuses to over-reserve', async () => {
+   const db = await freshDb();
+-  await assert.rejects(db.query('select reserve_stock($1, $2)', ['BOLT-M8', 11]), /insufficient stock/);
++  await assert.rejects(db.query('select reserve_stock($1, $2, $3)', ['BOLT-M8', 11, 'ORD-2']), /insufficient stock/);
+ });
+ 
+ test('reserve_stock rejects unknown SKUs', async () => {
+   const db = await freshDb();
+-  await assert.rejects(db.query('select reserve_stock($1, $2)', ['NOPE', 1]), /unknown sku/);
++  await assert.rejects(db.query('select reserve_stock($1, $2, $3)', ['NOPE', 1, 'ORD-3']), /unknown sku/);
+ });

@@ -1,0 +1,143 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9a192a6..7d630d5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,7 +7,7 @@ Node, no build step). Owned by the inventory team.
+ 
+ - `src/server.ts`: routes (`node:http`). The route list in README.md is the
+   public contract.
+-- `src/items.ts`: item and legacy stock reads (uses `toKg` and `StockStatus`
++- `src/items.ts`: item reads (uses `toKg` and `StockStatus`
+   from `@acme/units`; reads `items` and `stock_level()` from inventory-db).
+ - `src/reservations.ts`: calls the `reserve_stock` SQL function.
+ - `src/db.ts`: opens PGlite and applies migrations from the inventory-db repo
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d9b6360..d16219b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## 4.0.0
++
++- Remove `GET /v1/items/:sku/legacy-stock` (pre-v1 shape). The 7-day access
++  log sample (`ops/access-sample.log`) shows zero requests to it. Use
++  `GET /v1/items/:sku` (`available`).
++
+ ## 3.6.0
+ 
+ - Add `status` (`IN_STOCK`, `BACKORDERED`) to item responses.
+diff --git a/README.md b/README.md
+index e940ef5..a14b9a2 100644
+--- a/README.md
++++ b/README.md
+@@ -3,7 +3,6 @@
+ | Method | Path | Response |
+ |---|---|---|
+ | GET | `/v1/items/:sku` | `{ sku, name, weightKg, onHand, reserved, available, status }` |
+-| GET | `/v1/items/:sku/legacy-stock` | `{ sku, qty }` (pre-v1 shape) |
+ | POST | `/v1/items/:sku/reservations` | `{ reservationId }`, body `{ qty }` |
+ | GET | `/healthz` | `{ ok: true }` |
+ 
+diff --git a/package.json b/package.json
+index 460d4d1..0d66b9f 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@acme/inventory-api",
+-  "version": "3.6.0",
++  "version": "4.0.0",
+   "private": true,
+   "description": "HTTP API for Acme item and stock data.",
+   "type": "module",
+diff --git a/src/items.ts b/src/items.ts
+index 81305a7..b39ee10 100644
+--- a/src/items.ts
++++ b/src/items.ts
+@@ -41,12 +41,3 @@ export async function getItem(db: PGlite, sku: string): Promise<Item | null> {
+     status: row.available > 0 ? StockStatus.IN_STOCK : StockStatus.BACKORDERED,
+   };
+ }
+-
+-/** Pre-v1 stock shape, kept for old clients: `{ sku, qty }` where qty is available stock. */
+-export async function getLegacyStock(db: PGlite, sku: string): Promise<{ sku: string; qty: number } | null> {
+-  const { rows } = await db.query<{ sku: string; available: number }>(
+-    'select sku, available from stock_level($1)',
+-    [sku],
+-  );
+-  return rows[0] ? { sku: rows[0].sku, qty: rows[0].available } : null;
+-}
+diff --git a/src/server.ts b/src/server.ts
+index f9c8ffb..407fe7f 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -1,12 +1,11 @@
+ import { createServer as createHttpServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+ import type { PGlite } from '@electric-sql/pglite';
+ import { PORT } from './config.ts';
+-import { getItem, getLegacyStock } from './items.ts';
++import { getItem } from './items.ts';
+ import { InsufficientStockError, reserve } from './reservations.ts';
+ 
+ // Public routes. See README.md for the contract.
+ const ITEM = /^\/v1\/items\/([^/]+)$/;
+-const LEGACY_STOCK = /^\/v1\/items\/([^/]+)\/legacy-stock$/;
+ const RESERVATIONS = /^\/v1\/items\/([^/]+)\/reservations$/;
+ 
+ function send(res: ServerResponse, status: number, body: unknown): void {
+@@ -32,12 +31,6 @@ export function createServer(db: PGlite): Server {
+         return item ? send(res, 200, item) : send(res, 404, { error: 'not found' });
+       }
+ 
+-      match = path.match(LEGACY_STOCK);
+-      if (req.method === 'GET' && match) {
+-        const stock = await getLegacyStock(db, decodeURIComponent(match[1]));
+-        return stock ? send(res, 200, stock) : send(res, 404, { error: 'not found' });
+-      }
+-
+       match = path.match(RESERVATIONS);
+       if (req.method === 'POST' && match) {
+         const body = await readJson(req);
+diff --git a/test/items.test.ts b/test/items.test.ts
+index a81ae09..7e16a39 100644
+--- a/test/items.test.ts
++++ b/test/items.test.ts
+@@ -2,7 +2,7 @@ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { openDb } from '../src/db.ts';
+ import { seedDemoData } from '../src/dev-seed.ts';
+-import { getItem, getLegacyStock } from '../src/items.ts';
++import { getItem } from '../src/items.ts';
+ import { InsufficientStockError, reserve } from '../src/reservations.ts';
+ 
+ async function seeded() {
+@@ -26,11 +26,6 @@ test('getItem returns null for unknown SKUs', async () => {
+   assert.equal(await getItem(db, 'NOPE'), null);
+ });
+ 
+-test('getLegacyStock returns the pre-v1 shape', async () => {
+-  const db = await seeded();
+-  assert.deepEqual(await getLegacyStock(db, 'NUT-M8'), { sku: 'NUT-M8', qty: 800 });
+-});
+-
+ test('reserve lowers available stock', async () => {
+   const db = await seeded();
+   const id = await reserve(db, 'BRKT-200', 15);
+diff --git a/test/server.test.ts b/test/server.test.ts
+index 42dd034..d37d9a5 100644
+--- a/test/server.test.ts
++++ b/test/server.test.ts
+@@ -27,10 +27,9 @@ test('GET /v1/items/:sku', async () => {
+   assert.equal(body.weightKg, 0.012);
+ });
+ 
+-test('GET /v1/items/:sku/legacy-stock', async () => {
++test('GET /v1/items/:sku/legacy-stock is gone', async () => {
+   const res = await fetch(`${base}/v1/items/BOLT-M8/legacy-stock`);
+-  assert.equal(res.status, 200);
+-  assert.deepEqual(await res.json(), { sku: 'BOLT-M8', qty: 500 });
++  assert.equal(res.status, 404);
+ });
+ 
+ test('POST /v1/items/:sku/reservations', async () => {

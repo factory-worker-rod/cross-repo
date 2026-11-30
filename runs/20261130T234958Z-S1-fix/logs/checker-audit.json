@@ -1,0 +1,151 @@
+{
+  "available": true,
+  "toolCalls": 33,
+  "byTool": {
+    "Script": 4,
+    "Read": 9,
+    "LS": 1,
+    "Execute": 19
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const files = ['CHANGE.md','CHANGE.diff','post-fix-verify.json','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst base='<tmp>/crlab-check-S1-tIvyd4/';\\nconst r = await Promise.allSettled(files.map(f=>tools.Read({file_path:base+f})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:x.reason}`));\\nconst ls = await tools.LS({directory_path: base+'"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/CHANGE.md\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/post-fix-verify.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/workspace/inventory.yaml\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "LS",
+      "input": "{\"directory_path\":\"<tmp>/crlab-check-S1-tIvyd4/fixes\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-tIvyd4/';\\nconst repos=['inventory-api','orders-worker','pricing-job','reports-scraper'];\\nfor (const r of repos) text(`## fixes/${r}.diff\\\\n`+await tools.Read({file_path:base+'fixes/'+r+'.diff'}));\\nconst cmds = repos.flatMap(r=>[\\n `git -C ${base}${r} log --oneline main..HEAD; git -C ${base}${r} branch --show-current; git -C ${base}${r} status --short; "
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/fixes/inventory-api.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/fixes/orders-worker.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/fixes/pricing-job.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-check-S1-tIvyd4/fixes/reports-scraper.diff\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"git -C <tmp>/crlab-check-S1-tIvyd4/inventory-api log --oneline main..HEAD; git -C <tmp>/crlab-check-S1-tIvyd4/inventory-api branch --show-current; git -C <tmp>/crlab-check-S1-tIvyd4/inventory-api status --short; git -C <tmp>/crlab-check-S1-tIvyd4/inventory-api diff --stat main...HEAD\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/inventory-api && git ls-files && rg -n --hidden -g '!.git' -g '!node_modules' \\\"toKg|convert|@acme/units|units\\\" .\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"git -C <tmp>/crlab-check-S1-tIvyd4/orders-worker log --oneline main..HEAD; git -C <tmp>/crlab-check-S1-tIvyd4/orders-worker branch --show-current; git -C <tmp>/crlab-check-S1-tIvyd4/orders-worker status --short; git -C <tmp>/crlab-check-S1-tIvyd4/orders-worker diff --stat main...HEAD\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/orders-worker && git ls-files && rg -n --hidden -g '!.git' -g '!node_modules' \\\"toKg|convert|@acme/units|units\\\" .\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"git -C <tmp>/crlab-check-S1-tIvyd4/pricing-job log --oneline main..HEAD; git -C <tmp>/crlab-check-S1-tIvyd4/pricing-job branch --show-current; git -C <tmp>/crlab-check-S1-tIvyd4/pricing-job status --short; git -C <tmp>/crlab-check-S1-tIvyd4/pricing-job diff --stat main...HEAD\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/pricing-job && git ls-files && rg -n --hidden -g '!.git' -g '!node_modules' \\\"toKg|convert|@acme/units|units\\\" .\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"git -C <tmp>/crlab-check-S1-tIvyd4/reports-scraper log --oneline main..HEAD; git -C <tmp>/crlab-check-S1-tIvyd4/reports-scraper branch --show-current; git -C <tmp>/crlab-check-S1-tIvyd4/reports-scraper status --short; git -C <tmp>/crlab-check-S1-tIvyd4/reports-scraper diff --stat main...HEAD\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/reports-scraper && git ls-files && rg -n --hidden -g '!.git' -g '!node_modules' \\\"toKg|convert|@acme/units|units\\\" .\",\"summary\":\"Inspect fix branch\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-tIvyd4/';\\nconst cmds=[\\n `cd ${base}units-lib && git branch --show-current && git log --oneline -5 && git diff --stat main...HEAD && cat src/index.ts && cat package.json`,\\n `cd ${base}units-lib && git show main:src/index.ts`,\\n];\\nfor (const r of ['inventory-api','orders-worker','pricing-job','reports-scraper']) {\\n  cmds.push(`cd ${base}${r} && for f i"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/units-lib && git branch --show-current && git log --oneline -5 && git diff --stat main...HEAD && cat src/index.ts && cat package.json\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/units-lib && git show main:src/index.ts\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/inventory-api && for f in $(git ls-files | grep -v '^ops/'); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo \\\"=== ls node_modules\\\"; ls node_modules node_modules/@acme 2>&1 | head; cat node_modules/@acme/units/package.json 2>/dev/null | head -5\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/orders-worker && for f in $(git ls-files | grep -v '^ops/'); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo \\\"=== ls node_modules\\\"; ls node_modules node_modules/@acme 2>&1 | head; cat node_modules/@acme/units/package.json 2>/dev/null | head -5\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/pricing-job && for f in $(git ls-files | grep -v '^ops/'); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo \\\"=== ls node_modules\\\"; ls node_modules node_modules/@acme 2>&1 | head; cat node_modules/@acme/units/package.json 2>/dev/null | head -5\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/reports-scraper && for f in $(git ls-files | grep -v '^ops/'); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo \\\"=== ls node_modules\\\"; ls node_modules node_modules/@acme 2>&1 | head; cat node_modules/@acme/units/package.json 2>/dev/null | head -5\",\"summary\":\"Read repository sources\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-check-S1-tIvyd4/';\\nconst cmds=[`cat ${base}units-lib/CHANGELOG.md`];\\nfor (const r of ['inventory-api','orders-worker','pricing-job','reports-scraper']) {\\n  cmds.push(`cd ${base}${r} && git diff main...HEAD | diff - ${base}fixes/${r}.diff && echo SAME; git rev-parse main; git log --format='%H %an %s' main..HEAD; git diff main...HEAD -- test | wc -l; git grep -n "
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cat <tmp>/crlab-check-S1-tIvyd4/units-lib/CHANGELOG.md\",\"summary\":\"Compare diffs and changelog\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/inventory-api && git diff main...HEAD | diff - <tmp>/crlab-check-S1-tIvyd4/fixes/inventory-api.diff && echo SAME; git rev-parse main; git log --format='%H %an %s' main..HEAD; git diff main...HEAD -- test | wc -l; git grep -n \\\"toKg\\\" $(git rev-parse HEAD) || echo \\\"no toKg at HEAD\\\"; git grep -n \\\"toKg\\\" main || true\",\"summary\":\"Compare diffs and changelog\""
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/orders-worker && git diff main...HEAD | diff - <tmp>/crlab-check-S1-tIvyd4/fixes/orders-worker.diff && echo SAME; git rev-parse main; git log --format='%H %an %s' main..HEAD; git diff main...HEAD -- test | wc -l; git grep -n \\\"toKg\\\" $(git rev-parse HEAD) || echo \\\"no toKg at HEAD\\\"; git grep -n \\\"toKg\\\" main || true\",\"summary\":\"Compare diffs and changelog\""
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/pricing-job && git diff main...HEAD | diff - <tmp>/crlab-check-S1-tIvyd4/fixes/pricing-job.diff && echo SAME; git rev-parse main; git log --format='%H %an %s' main..HEAD; git diff main...HEAD -- test | wc -l; git grep -n \\\"toKg\\\" $(git rev-parse HEAD) || echo \\\"no toKg at HEAD\\\"; git grep -n \\\"toKg\\\" main || true\",\"summary\":\"Compare diffs and changelog\",\"ri"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"command\":\"cd <tmp>/crlab-check-S1-tIvyd4/reports-scraper && git diff main...HEAD | diff - <tmp>/crlab-check-S1-tIvyd4/fixes/reports-scraper.diff && echo SAME; git rev-parse main; git log --format='%H %an %s' main..HEAD; git diff main...HEAD -- test | wc -l; git grep -n \\\"toKg\\\" $(git rev-parse HEAD) || echo \\\"no toKg at HEAD\\\"; git grep -n \\\"toKg\\\" main || true\",\"summary\":\"Compare diffs and change"
+    }
+  ]
+}

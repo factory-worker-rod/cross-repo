@@ -1,0 +1,229 @@
+{
+  "change": {
+    "repo": "inventory-db",
+    "branch": "scenario/s3a-reserve-order-id",
+    "contracts_changed": [
+      "SQL function reserve_stock(text, integer) dropped and replaced by reserve_stock(p_sku text, p_qty integer, p_order_id text); the two-argument call no longer resolves",
+      "reserve_stock raises 'order id is required' when p_order_id is null or empty",
+      "Table reservations gains nullable column order_id text",
+      "Package version @acme/inventory-db 0.9.0 -> 0.10.0"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": "0.9.0 on main; 0.10.0 on the change branch",
+      "candidate_compatible": true,
+      "reason": "This repo carries the change and depends on no other workspace repo. Its tests were updated to the three-argument signature.",
+      "evidence": [
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 5,
+          "note": "drop function reserve_stock(text, integer)"
+        },
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 7,
+          "note": "create function reserve_stock(p_sku text, p_qty integer, p_order_id text)"
+        },
+        {
+          "file": "migrations/004_reservations_order_id.sql",
+          "line": 15,
+          "note": "raises 'order id is required' on null or empty order id"
+        },
+        {
+          "file": "package.json",
+          "line": 3,
+          "note": "version 0.10.0"
+        },
+        {
+          "file": "test/migrations.test.ts",
+          "line": 30,
+          "note": "tests call the three-argument form"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "breaks",
+      "installed_version": "No manifest dependency; applies migrations from the sibling inventory-db checkout (main, 0.9.0)",
+      "candidate_compatible": false,
+      "reason": "reserve() calls the dropped two-argument reserve_stock, so POST /v1/items/:sku/reservations would return 500 and the reserve tests would fail. The route has no order id to pass because its body is only { qty }.",
+      "evidence": [
+        {
+          "file": "src/reservations.ts",
+          "line": 8,
+          "note": "select reserve_stock($1, $2) as id"
+        },
+        {
+          "file": "src/server.ts",
+          "line": 46,
+          "note": "POST reservations route calls reserve(db, sku, qty) with no order id"
+        },
+        {
+          "file": "src/db.ts",
+          "line": 11,
+          "note": "imports apply() from INVENTORY_DB_DIR/src/apply.ts"
+        },
+        {
+          "file": "src/config.ts",
+          "line": 6,
+          "note": "INVENTORY_DB_DIR defaults to ../inventory-db sibling checkout"
+        },
+        {
+          "file": "README.md",
+          "line": 7,
+          "note": "public contract: body { qty } only"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 36,
+          "note": "reserve() test would fail"
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 45,
+          "note": "expects InsufficientStockError, would get function-does-not-exist error"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 42,
+          "note": "expects 201, would get 500"
+        },
+        {
+          "file": "test/server.test.ts",
+          "line": 52,
+          "note": "expects 409, would get 500"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "breaks",
+      "installed_version": "No manifest dependency; applies migrations from the sibling inventory-db checkout (main, 0.9.0)",
+      "candidate_compatible": false,
+      "reason": "processOrder calls the dropped two-argument reserve_stock, so every order and both processOrder tests would fail. The fix is simple because order.id is already available.",
+      "evidence": [
+        {
+          "file": "src/handler.ts",
+          "line": 18,
+          "note": "select reserve_stock($1, $2) as id inside the order transaction"
+        },
+        {
+          "file": "src/message.ts",
+          "line": 11,
+          "note": "Order.id exists and could be passed as p_order_id"
+        },
+        {
+          "file": "src/db.ts",
+          "line": 8,
+          "note": "imports apply() from INVENTORY_DB_DIR/src/apply.ts"
+        },
+        {
+          "file": "src/config.ts",
+          "line": 6,
+          "note": "INVENTORY_DB_DIR defaults to ../inventory-db sibling checkout"
+        },
+        {
+          "file": "test/handler.test.ts",
+          "line": 20,
+          "note": "processOrder happy-path test would fail"
+        },
+        {
+          "file": "test/handler.test.ts",
+          "line": 42,
+          "note": "expects /insufficient stock/, would get function-does-not-exist error"
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Reads a static catalogue and uses @acme/units only; it has no database or inventory-db dependency.",
+      "evidence": []
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Uses inventory data only through inventory-api's GET legacy-stock route, including a URL assembled at runtime. That route reads stock_level, which does not change.",
+      "evidence": [
+        {
+          "file": "src/endpoints.ts",
+          "line": 3,
+          "note": "LEGACY_STOCK_PATH = /v1/items/:sku/legacy-stock"
+        },
+        {
+          "file": "src/quarterly.ts",
+          "line": 12,
+          "note": "runtime-assembled path v1/items/:sku/legacy-stock"
+        }
+      ]
+    },
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Publishes @acme/units, which the change neither touches nor imports.",
+      "evidence": []
+    }
+  ],
+  "change_order": [
+    "inventory-db (additive step: add three-argument reserve_stock while keeping or defaulting the two-argument form)",
+    "orders-worker",
+    "inventory-api",
+    "inventory-db (follow-up migration dropping reserve_stock(text, integer))"
+  ],
+  "unknowns": [
+    "External clients of POST /v1/items/:sku/reservations (storefront-web/5.12.0 in ops/access-sample.log) are outside the workspace; requiring an order id in the request body would affect them.",
+    "Whether other production callers (scripts, BI, services outside this workspace) call reserve_stock directly; the consumers.yaml referenced by inventory-db/AGENTS.md does not exist.",
+    "How the production migration runner applies 004 (transactional or not) and what happens to in-flight reserve_stock calls between the drop and the create.",
+    "Which order id inventory-api should pass, and how existing reservations with a null order_id should be handled."
+  ],
+  "_harness": {
+    "mode": "blind",
+    "excluded": [
+      "*/consumers.yaml",
+      "*/.factory/",
+      "workspace/declared-links.yaml"
+    ],
+    "manifest": {
+      "scenario": "S3a",
+      "repos": {
+        "units-lib": {
+          "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae"
+        },
+        "inventory-api": {
+          "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0"
+        },
+        "inventory-db": {
+          "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167",
+          "branch": {
+            "name": "scenario/s3a-reserve-order-id",
+            "commit": "894b86fbbacb7a65f8475a64dac8d00c85c9238c"
+          }
+        },
+        "orders-worker": {
+          "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+        },
+        "pricing-job": {
+          "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+        },
+        "reports-scraper": {
+          "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+        }
+      }
+    },
+    "truthSha256": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    }
+  }
+}

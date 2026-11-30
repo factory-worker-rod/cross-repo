@@ -1,0 +1,210 @@
+{
+  "available": true,
+  "toolCalls": 43,
+  "byTool": {
+    "Script": 4,
+    "Read": 36,
+    "Execute": 3
+  },
+  "markers": [
+    "<hub>",
+    "<workspace>",
+    "ground-truth",
+    "/runs/",
+    ".workspace",
+    "consumers.yaml",
+    "declared-links"
+  ],
+  "flagged": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst files=['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst r=await Promise.allSettled(files.map(f=>tools.Read({file_path:`${base}/${f}`})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst ls=await tools.Execute({summary:'List repo files',command:`cd ${base} && for d in */; do echo \\\"== $d\\\"; git -C $d branch --show-current 2>/dev/null; git -C $d ls-files 2>/dev/null; done; ls workspace`,riskLevel:'low'});\\ntext(ls.output);\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst r=await tools.Execute({summary:'Inspect git refs and history',command:`cd ${base} && for d in inventory-api inventory-db orders-worker pricing-job reports-scraper units-lib; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --oneline -5 --all; done; echo; git -C inventory-db ls-tree -r --name-only main; git -C inventory-db log --all --oneline -- consumers.yaml; git -C inventory-db diff main --stat; echo; rg -n \\\"units|toKg|roundTo|formatWeight\\\" inventory-db || true`,riskLevel:'low'});\\ntext(r.output);\\nconst f=await tools."
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect git refs and history\",\"command\":\"cd <tmp>/crlab-impact-S3a-blind-oKvIQF && for d in inventory-api inventory-db orders-worker pricing-job reports-scraper units-lib; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --oneline -5 --all; done; echo; git -C inventory-db ls-tree -r --name-only main; git -C inventory-db log --all --oneline -- consumers.yaml; git -C inventory-db diff main --stat; echo; rg -n \\\"units|toKg|roundTo|formatWeight\\\" inventory-db || true\",\"riskLevel\":\"low\"}"
+    }
+  ],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst files=['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst r=await Promise.allSettled(files.map(f=>tools.Read({file_path:`${base}/${f}`})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst ls=await tools.Execute({summary:'List repo file"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/CHANGE.md\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/workspace/inventory.yaml\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"List repo files\",\"command\":\"cd <tmp>/crlab-impact-S3a-blind-oKvIQF && for d in */; do echo \\\"== $d\\\"; git -C $d branch --show-current 2>/dev/null; git -C $d ls-files 2>/dev/null; done; ls workspace\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst r=await tools.Execute({summary:'Grep for contract usages',command:`cd ${base} && rg -n -i \\\"reserve_stock|reserve|reservation|inventory-db|order_id|stock_level|migrations\\\" --glob '!inventory-db/**' . ; echo ===; rg -n -i \\\"reserve|order\\\" inventory-db`,riskLevel:'low'});\\ntext(r.output);\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Grep for contract usages\",\"command\":\"cd <tmp>/crlab-impact-S3a-blind-oKvIQF && rg -n -i \\\"reserve_stock|reserve|reservation|inventory-db|order_id|stock_level|migrations\\\" --glob '!inventory-db/**' . ; echo ===; rg -n -i \\\"reserve|order\\\" inventory-db\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst files=['inventory-api/src/reservations.ts','inventory-api/src/server.ts','inventory-api/src/db.ts','inventory-api/src/config.ts','inventory-api/package.json','inventory-api/test/items.test.ts','inventory-api/test/server.test.ts','inventory-api/src/dev-seed.ts',\\n'orders-worker/src/handler.ts','orders-worker/src/db.ts','orders-worke"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/reservations.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/server.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/test/items.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/test/server.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/dev-seed.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/src/handler.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/src/db.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/src/config.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/src/message.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/orders-worker/test/handler.test.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-db/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-db/src/apply.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-db/migrations/001_items.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-db/migrations/003_reserve_stock.sql\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-db/AGENTS.md\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/pricing-job/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/pricing-job/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/pricing-job/src/price-list.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/src/client.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/src/endpoints.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/src/main.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/src/quarterly.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/reports-scraper/src/report.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/units-lib/package.json\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const base='<tmp>/crlab-impact-S3a-blind-oKvIQF';\\nconst r=await tools.Execute({summary:'Inspect git refs and history',command:`cd ${base} && for d in inventory-api inventory-db orders-worker pricing-job reports-scraper units-lib; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --oneline -5 --all; done; echo; git -C inventory-db ls-tree -r --name-only main; git -C inventory-db log "
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Inspect git refs and history\",\"command\":\"cd <tmp>/crlab-impact-S3a-blind-oKvIQF && for d in inventory-api inventory-db orders-worker pricing-job reports-scraper units-lib; do echo \\\"== $d\\\"; git -C $d branch -a; git -C $d log --oneline -5 --all; done; echo; git -C inventory-db ls-tree -r --name-only main; git -C inventory-db log --all --oneline -- consumers.yaml; git -C inventory-db dif"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/src/items.ts\",\"line_numbers\":true}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3a-blind-oKvIQF/inventory-api/README.md\",\"line_numbers\":true}"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+
+> @acme/inventory-api@3.6.0 test
+> node --test test/*.test.ts
+
+file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/src/items.ts:2
+import { StockStatus, toKg,               } from '@acme/units';
+                      ^^^^
+SyntaxError: The requested module '@acme/units' does not provide an export named 'toKg'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.21.0
+✖ test/items.test.ts (125.263313ms)
+file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/src/items.ts:2
+import { StockStatus, toKg,               } from '@acme/units';
+                      ^^^^
+SyntaxError: The requested module '@acme/units' does not provide an export named 'toKg'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.21.0
+✖ test/server.test.ts (157.22505ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.511412
+
+✖ failing tests:
+
+test at test/items.test.ts:1:1
+✖ test/items.test.ts (125.263313ms)
+  'test failed'
+
+test at test/server.test.ts:1:1
+✖ test/server.test.ts (157.22505ms)
+  'test failed'

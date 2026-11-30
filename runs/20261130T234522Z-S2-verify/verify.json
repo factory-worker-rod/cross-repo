@@ -1,0 +1,154 @@
+{
+  "scenario": "S2",
+  "title": "inventory-api 4.0.0: remove GET /v1/items/:sku/legacy-stock",
+  "producer": "inventory-api",
+  "branch": "scenario/s2-remove-legacy-stock",
+  "candidate": {
+    "branch": "scenario/s2-remove-legacy-stock",
+    "commit": "d7b09c49e83bc36cc196fdaac8e12f32814a65c2"
+  },
+  "manifest": {
+    "scenario": "S2",
+    "repos": {
+      "units-lib": {
+        "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae"
+      },
+      "inventory-api": {
+        "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0",
+        "branch": {
+          "name": "scenario/s2-remove-legacy-stock",
+          "commit": "d7b09c49e83bc36cc196fdaac8e12f32814a65c2"
+        }
+      },
+      "inventory-db": {
+        "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+      },
+      "orders-worker": {
+        "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+      },
+      "pricing-job": {
+        "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+      },
+      "reports-scraper": {
+        "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+      }
+    }
+  },
+  "truthSha256": {
+    "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+    "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+    "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+    "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+  },
+  "workspace": "<workspace>",
+  "startedAt": "2026-11-30T23:45:22.029Z",
+  "durationMs": 60919,
+  "node": "v24.21.0",
+  "repos": [
+    {
+      "repo": "units-lib",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 327,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/units-lib.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-api",
+      "role": "producer",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 16793,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-api.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-db",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 17614,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-db.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "orders-worker",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 13616,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/orders-worker.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "pricing-job",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 289,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/pricing-job.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "reports-scraper",
+      "role": "other",
+      "candidateTested": "inventory-api@scenario/s2-remove-legacy-stock",
+      "result": "fail",
+      "exitCode": 1,
+      "durationMs": 12195,
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "failingTests": [
+        "daily report: fetchLegacyStock reads available stock",
+        "quarter-end: quarterEndSnapshot returns one row per SKU"
+      ],
+      "errors": [
+        "Error: stock request failed: 404 /v1/items/BOLT-M8/legacy-stock",
+        "Error: snapshot failed for NUT-M8: 404"
+      ],
+      "log": "logs/reports-scraper.log",
+      "expected": "fail",
+      "expectedError": "404",
+      "expectedErrorFound": true,
+      "matchesTruth": true
+    }
+  ],
+  "truthMatch": true
+}

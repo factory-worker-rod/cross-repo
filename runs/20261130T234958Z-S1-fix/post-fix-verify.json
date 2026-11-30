@@ -1,0 +1,81 @@
+{
+  "scenario": "S1",
+  "verifiedAt": "2026-11-30T23:51:35.147Z",
+  "manifest": {
+    "scenario": "S1",
+    "repos": {
+      "units-lib": {
+        "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae",
+        "branch": {
+          "name": "scenario/s1-units-2-0",
+          "commit": "b0204829b977b0cfccb6223a5ee6f56b74dd9592"
+        }
+      },
+      "inventory-api": {
+        "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0"
+      },
+      "inventory-db": {
+        "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+      },
+      "orders-worker": {
+        "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+      },
+      "pricing-job": {
+        "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+      },
+      "reports-scraper": {
+        "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+      }
+    }
+  },
+  "repos": [
+    {
+      "repo": "inventory-api",
+      "branch": "fix/S1-inventory-api",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "orders-worker",
+      "branch": "fix/S1-orders-worker",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "pricing-job",
+      "branch": "fix/S1-pricing-job",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    },
+    {
+      "repo": "reports-scraper",
+      "branch": "fix/S1-reports-scraper",
+      "candidate": "2.0.0",
+      "candidateInDeclaredRange": true,
+      "result": "pass",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": []
+    }
+  ]
+}
