@@ -1,0 +1,24 @@
+# Call-site line ranges for citation checks.
+#
+# Added after the code panel review, after the ground-truth freeze in commit
+# 0735707 (pull request #2). scripts/score.mjs uses this file only to decide whether a report's
+# citations point at the real call sites (S2 call-site credit). It is never
+# used for verdicts, precision or recall, which come from S1.yaml, S2.yaml and
+# S3.yaml as frozen.
+#
+# Lines refer to reports-scraper at the lab revision (repos/reports-scraper).
+S2:
+  call_sites:
+    - id: daily-path-constant
+      repo: reports-scraper
+      hard: false
+      ranges:
+        - { file: src/endpoints.ts, from: 3, to: 3 }
+        - { file: src/client.ts, from: 10, to: 11 }
+    - id: quarter-end-built-url
+      repo: reports-scraper
+      hard: true
+      ranges:
+        - { file: src/quarterly.ts, from: 5, to: 7 }
+        - { file: src/quarterly.ts, from: 11, to: 13 }
+        - { file: src/quarterly.ts, from: 20, to: 20 }

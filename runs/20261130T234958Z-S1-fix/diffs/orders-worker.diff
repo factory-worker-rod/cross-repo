@@ -1,0 +1,33 @@
+diff --git a/package.json b/package.json
+index 5d86666..58f5cbc 100644
+--- a/package.json
++++ b/package.json
+@@ -10,7 +10,7 @@
+     "test": "node --test test/*.test.ts"
+   },
+   "dependencies": {
+-    "@acme/units": "^1.4.0",
++    "@acme/units": "^2.0.0",
+     "@electric-sql/pglite": "0.6.0"
+   },
+   "engines": {
+diff --git a/src/handler.ts b/src/handler.ts
+index f0f07c4..138018c 100644
+--- a/src/handler.ts
++++ b/src/handler.ts
+@@ -1,5 +1,5 @@
+ import type { PGlite } from '@electric-sql/pglite';
+-import { roundTo, toKg } from '@acme/units';
++import { convert, roundTo } from '@acme/units';
+ import type { Order } from './message.ts';
+ 
+ export interface OrderResult {
+@@ -14,7 +14,7 @@ export async function processOrder(db: PGlite, order: Order): Promise<OrderResul
+   const reservationIds: number[] = [];
+   await db.transaction(async (tx) => {
+     for (const line of order.lines) {
+-      totalKg += toKg(line.weight, line.unit) * line.qty;
++      totalKg += convert(line.weight, { from: line.unit, to: 'kg' }) * line.qty;
+       const { rows } = await tx.query<{ id: number }>('select reserve_stock($1, $2) as id', [line.sku, line.qty]);
+       reservationIds.push(rows[0].id);
+     }

@@ -1,0 +1,84 @@
+{
+  "available": true,
+  "toolCalls": 16,
+  "byTool": {
+    "Script": 3,
+    "Read": 4,
+    "Grep": 2,
+    "Edit": 4,
+    "Execute": 3
+  },
+  "markers": [
+    "<hub>/ground-truth",
+    "<hub>/runs",
+    "<hub>/scenarios",
+    "ground-truth/"
+  ],
+  "flagged": [],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const paths = ['<tmp>/crlab-fix-S1-RmlSND/CHANGE.diff','<tmp>/crlab-fix-S1-RmlSND/inventory-api/package.json','<tmp>/crlab-fix-S1-RmlSND/inventory-api/src/items.ts'];\\nconst r = await Promise.allSettled(paths.map(file_path => tools.Read({file_path})));\\nr.forEach((x,i)=>text(`## ${paths[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst g = await tools.Grep({pattern:'toKg|"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/package.json\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/src/items.ts\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"toKg|@acme/units\",\"path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api\",\"output_mode\":\"content\",\"line_numbers\":true,\"glob_pattern\":\"!node_modules/**\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const d='<tmp>/crlab-fix-S1-RmlSND/inventory-api';\\nawait tools.Read({file_path:`${d}/AGENTS.md`});\\ntext(await tools.Edit({file_path:`${d}/package.json`, old_str:'\\\"@acme/units\\\": \\\"^1.4.0\\\"', new_str:'\\\"@acme/units\\\": \\\"^2.0.0\\\"'}));\\ntext(await tools.Edit({file_path:`${d}/src/items.ts`, old_str:\\\"import { StockStatus, toKg, type MassUnit }\\\", new_str:\\\"import { convert, StockStatus, t"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/AGENTS.md\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/package.json\",\"old_str\":\"\\\"@acme/units\\\": \\\"^1.4.0\\\"\",\"new_str\":\"\\\"@acme/units\\\": \\\"^2.0.0\\\"\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/src/items.ts\",\"old_str\":\"import { StockStatus, toKg, type MassUnit }\",\"new_str\":\"import { convert, StockStatus, type MassUnit }\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/src/items.ts\",\"old_str\":\"toKg(Number(row.weight_value), row.weight_unit)\",\"new_str\":\"convert(Number(row.weight_value), { from: row.weight_unit, to: 'kg' })\"}"
+    },
+    {
+      "name": "Edit",
+      "input": "{\"file_path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/AGENTS.md\",\"old_str\":\"(uses `toKg` and `StockStatus`\",\"new_str\":\"(uses `convert` and `StockStatus`\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Install candidate units package\",\"command\":\"cd <tmp>/crlab-fix-S1-RmlSND/inventory-api && npm install --no-save \\\"$ACME_PACKAGES_DIR/acme-units-2.0.0.tgz\\\" && node -p \\\"require('@acme/units/package.json').version\\\"\",\"riskLevel\":\"medium\",\"timeout\":180}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Run test suite\",\"command\":\"cd <tmp>/crlab-fix-S1-RmlSND/inventory-api && npm test 2>&1 | tail -n 25\",\"riskLevel\":\"medium\",\"timeout\":300}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Show git status\",\"command\":\"cd <tmp>/crlab-fix-S1-RmlSND/inventory-api && git status --short && git diff --stat\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const g = await tools.Grep({pattern:'\\\"version\\\"', path:'<tmp>/crlab-fix-S1-RmlSND/inventory-api/node_modules/@acme/units/package.json', output_mode:'content'});\\ntext(g.map(m=>m.text).join('\\\\n'));\"}"
+    },
+    {
+      "name": "Grep",
+      "input": "{\"pattern\":\"\\\"version\\\"\",\"path\":\"<tmp>/crlab-fix-S1-RmlSND/inventory-api/node_modules/@acme/units/package.json\",\"output_mode\":\"content\"}"
+    }
+  ]
+}

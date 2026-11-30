@@ -1,0 +1,122 @@
+
+> @acme/inventory-api@3.6.0 test
+> node --test test/*.test.ts
+
+✔ getItem converts weight to kg and derives status (2306.417378ms)
+✔ getItem returns null for unknown SKUs (1424.79116ms)
+✔ getLegacyStock returns the pre-v1 shape (1492.645886ms)
+✖ reserve lowers available stock (1433.231835ms)
+✖ reserve raises InsufficientStockError when stock is short (1456.658917ms)
+✔ GET /v1/items/:sku (2332.766261ms)
+✔ GET /v1/items/:sku/legacy-stock (5.905614ms)
+✖ POST /v1/items/:sku/reservations (8.450415ms)
+✖ POST reservations returns 409 when stock is short (5.416551ms)
+✔ unknown routes return 404 (1.859395ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 6
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18282.153344
+
+✖ failing tests:
+
+test at test/items.test.ts:34:1
+✖ reserve lowers available stock (1433.231835ms)
+  error: function reserve_stock(unknown, unknown) does not exist
+      at pe.Oe (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+      at pe.tt (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+      at pe.parse (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+      at q.Pe (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+      at file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+      at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+      at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+      at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+      at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+      at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4 {
+    length: 189,
+    severity: 'ERROR',
+    code: '42883',
+    detail: 'No function of that name accepts the given number of arguments.',
+    hint: undefined,
+    position: '8',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_func.c',
+    line: '656',
+    routine: 'ParseFuncOrColumn',
+    query: 'select reserve_stock($1, $2) as id',
+    params: [ 'BRKT-200', 15 ],
+    queryOptions: undefined
+  }
+
+test at test/items.test.ts:43:1
+✖ reserve raises InsufficientStockError when stock is short (1456.658917ms)
+  AssertionError [ERR_ASSERTION]: The error is expected to be an instance of "InsufficientStockError". Received "O"
+  
+  Error message:
+  
+  function reserve_stock(unknown, unknown) does not exist
+      at async TestContext.<anonymous> (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/test/items.test.ts:45:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: error: function reserve_stock(unknown, unknown) does not exist
+        at pe.Oe (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:18272)
+        at pe.tt (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:15658)
+        at pe.parse (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-Y6PULSM7.js:1:14332)
+        at q.Pe (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1759)
+        at file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/node_modules/@electric-sql/pglite/dist/chunk-QCMPLXTY.js:5:1151
+        at wasm://wasm/0241bbbe:wasm-function[11422]:0x565b8b
+        at wasm://wasm/0241bbbe:wasm-function[3764]:0x22c9dc
+        at wasm://wasm/0241bbbe:wasm-function[3805]:0x233356
+        at wasm://wasm/0241bbbe:wasm-function[3815]:0x23358b
+        at wasm://wasm/0241bbbe:wasm-function[10408]:0x5137a4,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/server.test.ts:36:1
+✖ POST /v1/items/:sku/reservations (8.450415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 201
+  
+      at TestContext.<anonymous> (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/test/server.test.ts:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/server.test.ts:46:1
+✖ POST reservations returns 409 when stock is short (5.416551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 409
+  
+      at TestContext.<anonymous> (file://<tmp>/crlab%20spike/cross-repo-change-lab/.workspace/inventory-api/test/server.test.ts:52:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

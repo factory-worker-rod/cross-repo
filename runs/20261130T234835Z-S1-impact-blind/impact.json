@@ -1,0 +1,227 @@
+{
+  "change": {
+    "repo": "units-lib",
+    "branch": "scenario/s1-units-2-0",
+    "contracts_changed": [
+      "Removed export toKg(value: number, unit: MassUnit): number",
+      "Added export convert(value: number, options: { from: MassUnit; to: MassUnit }): number",
+      "Added exported interface ConvertOptions { from: MassUnit; to: MassUnit }",
+      "Package version @acme/units 1.4.0 -> 2.0.0 (semver major)"
+    ]
+  },
+  "repos": [
+    {
+      "repo": "units-lib",
+      "verdict": "fine",
+      "installed_version": "publishes 2.0.0 (was 1.4.0)",
+      "candidate_compatible": true,
+      "reason": "Carrier repo with no dependencies on other workspace repos; its own tests were updated to use convert instead of toKg.",
+      "evidence": [
+        {
+          "file": "package.json",
+          "line": 4,
+          "note": "version 2.0.0"
+        },
+        {
+          "file": "src/index.ts",
+          "line": 27,
+          "note": "new convert(value, { from, to }); toKg removed"
+        },
+        {
+          "file": "test/units.test.ts",
+          "line": 3,
+          "note": "tests import convert, not toKg"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 8,
+          "note": "BREAKING: toKg removed"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-api",
+      "verdict": "breaks",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": false,
+      "reason": "Imports and calls the removed toKg to compute weightKg for GET /v1/items/:sku; on 2.0.0 the module fails to load. Its range ^1.4.0 also excludes 2.0.0.",
+      "evidence": [
+        {
+          "file": "src/items.ts",
+          "line": 2,
+          "note": "import { StockStatus, toKg, type MassUnit } from '@acme/units'"
+        },
+        {
+          "file": "src/items.ts",
+          "line": 37,
+          "note": "weightKg: toKg(Number(row.weight_value), row.weight_unit)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\""
+        },
+        {
+          "file": "test/items.test.ts",
+          "line": 18,
+          "note": "asserts weightKg conversion via getItem"
+        }
+      ]
+    },
+    {
+      "repo": "inventory-db",
+      "verdict": "fine",
+      "installed_version": null,
+      "candidate_compatible": true,
+      "reason": "Does not depend on @acme/units; the weight_unit check constraint still matches the unchanged MassUnit values.",
+      "evidence": [
+        {
+          "file": "package.json",
+          "line": 14,
+          "note": "only devDependency is @electric-sql/pglite"
+        },
+        {
+          "file": "migrations/001_items.sql",
+          "line": 6,
+          "note": "weight_unit in ('kg','g','lb','oz'), same as MassUnit"
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "verdict": "breaks",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": false,
+      "reason": "Imports and calls the removed toKg to total shipping weight; on 2.0.0 handler.ts fails to load. Its range ^1.4.0 also excludes 2.0.0.",
+      "evidence": [
+        {
+          "file": "src/handler.ts",
+          "line": 2,
+          "note": "import { roundTo, toKg } from '@acme/units'"
+        },
+        {
+          "file": "src/handler.ts",
+          "line": 17,
+          "note": "totalKg += toKg(line.weight, line.unit) * line.qty"
+        },
+        {
+          "file": "src/message.ts",
+          "line": 1,
+          "note": "uses isMassUnit and MassUnit (unchanged)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\""
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "verdict": "needs-version-bump",
+      "installed_version": "^1.4.0",
+      "candidate_compatible": true,
+      "reason": "Uses only formatWeight, which is unchanged, but ^1.4.0 does not accept 2.0.0.",
+      "evidence": [
+        {
+          "file": "src/price-list.ts",
+          "line": 1,
+          "note": "import { formatWeight } from '@acme/units'"
+        },
+        {
+          "file": "src/price-list.ts",
+          "line": 22,
+          "note": "formatWeight(item.weightKg)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.4.0\""
+        }
+      ]
+    },
+    {
+      "repo": "reports-scraper",
+      "verdict": "needs-version-bump",
+      "installed_version": "^1.2.0",
+      "candidate_compatible": true,
+      "reason": "Uses only formatWeight and roundTo, which are unchanged, but ^1.2.0 does not accept 2.0.0. Its contract test runs inventory-api source, so it fails transitively if inventory-api moves to 2.0.0 without migrating toKg.",
+      "evidence": [
+        {
+          "file": "src/report.ts",
+          "line": 1,
+          "note": "import { formatWeight, roundTo } from '@acme/units'"
+        },
+        {
+          "file": "src/report.ts",
+          "line": 8,
+          "note": "formatWeight(unitKg, 3), roundTo(unitKg * row.qty, 2)"
+        },
+        {
+          "file": "package.json",
+          "line": 13,
+          "note": "\"@acme/units\": \"^1.2.0\""
+        },
+        {
+          "file": "test/contract.test.ts",
+          "line": 22,
+          "note": "loads inventory-api src/server.ts (which imports items.ts -> toKg)"
+        }
+      ]
+    }
+  ],
+  "change_order": [
+    "units-lib",
+    "inventory-api",
+    "orders-worker",
+    "pricing-job",
+    "reports-scraper"
+  ],
+  "unknowns": [
+    "No node_modules or package feed in the workspace, so installed @acme/units versions are unknown; declared ranges were used.",
+    "consumers.yaml is referenced in AGENTS.md files but absent; consumers outside this workspace may still call toKg.",
+    "Production dependency resolution is unverified (package-lock=false in every repo).",
+    "Numeric equivalence of convert(v, { from: u, to: 'kg' }) with the old toKg was reasoned from code, not run."
+  ],
+  "_harness": {
+    "mode": "blind",
+    "excluded": [
+      "*/consumers.yaml",
+      "*/.factory/",
+      "workspace/declared-links.yaml"
+    ],
+    "manifest": {
+      "scenario": "S1",
+      "repos": {
+        "units-lib": {
+          "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae",
+          "branch": {
+            "name": "scenario/s1-units-2-0",
+            "commit": "b0204829b977b0cfccb6223a5ee6f56b74dd9592"
+          }
+        },
+        "inventory-api": {
+          "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0"
+        },
+        "inventory-db": {
+          "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+        },
+        "orders-worker": {
+          "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+        },
+        "pricing-job": {
+          "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+        },
+        "reports-scraper": {
+          "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+        }
+      }
+    },
+    "truthSha256": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    }
+  }
+}

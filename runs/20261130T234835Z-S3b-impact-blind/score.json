@@ -1,0 +1,127 @@
+{
+  "scenario": "S3b",
+  "mode": "blind",
+  "runDir": "<hub>/runs/20261130T234835Z-S3b-impact-blind",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "inventory-api",
+    "inventory-db"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 6,
+    "of": 6
+  },
+  "verdictMismatches": [],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": true,
+    "valid": 19,
+    "total": 19,
+    "byStatus": {
+      "valid": 19
+    },
+    "invalid": []
+  },
+  "callSites": [],
+  "changeOrder": {
+    "truth": [
+      "inventory-db",
+      "inventory-api"
+    ],
+    "predicted": [
+      "inventory-db",
+      "inventory-api"
+    ],
+    "firstMatches": true,
+    "orderRespected": true
+  },
+  "testBacked": true,
+  "testBackedReason": "verify run with the same manifest",
+  "verify": "<hub>/runs/20261130T234727Z-S3b-verify",
+  "truthSha256": {
+    "recorded": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": true
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "The change does not touch @acme/units. inventory-api keeps importing toKg and StockStatus, which 1.4.0 provides.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "getItem selects i.reorder_point, which no inventory-db migration on main creates, so every getItem call and GET /v1/items/:sku fails, including the existing and new tests. The new test also expects reorderPoint 0 for seed rows that omit it, so the column needs default 0.",
+      "verifyResult": "fail"
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "must-change-first",
+      "predicted": "must-change-first",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "The items table has no reorder_point column. A new migration (for example 004) must add reorder_point integer not null default 0 and be applied before inventory-api 3.7.0 ships. Editing 001 is not allowed.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "It uses only reserve_stock and the inventory-db migrations, not the HTTP API. Its tests insert items without reorder_point, which works as long as the new column has a default.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "It reads only a local catalog.json and uses formatWeight from @acme/units. It has no link to inventory-api or inventory-db.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "It calls only /v1/items/:sku/legacy-stock, through a constant and through a path built at runtime. That route is unchanged and reads only stock_level, so its contract test against the real inventory-api is unaffected.",
+      "verifyResult": "pass"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.18,
+  "factoryCredits": 209493
+}

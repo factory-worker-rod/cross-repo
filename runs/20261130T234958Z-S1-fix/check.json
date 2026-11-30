@@ -1,0 +1,73 @@
+{
+  "branches": [
+    {
+      "repo": "inventory-api",
+      "branch": "fix/S1-inventory-api",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "inventory-api/src/items.ts",
+          "line": 37,
+          "note": "toKg(v, unit) replaced by convert(v, { from: unit, to: 'kg' }); same value (division by KG_PER_UNIT.kg = 1 is exact) and same RangeError for unknown units; weightKg in the HTTP response is unchanged. No remaining toKg references."
+        },
+        {
+          "severity": "low",
+          "file": "inventory-api/package.json",
+          "line": 13,
+          "note": "Range ^1.4.0 -> ^2.0.0 accepts the 2.0.0 candidate; no new dependencies, no test changes; AGENTS.md:10 doc update is in scope."
+        }
+      ]
+    },
+    {
+      "repo": "orders-worker",
+      "branch": "fix/S1-orders-worker",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "orders-worker/src/handler.ts",
+          "line": 17,
+          "note": "toKg(line.weight, line.unit) replaced by convert(line.weight, { from: line.unit, to: 'kg' }); same kg value, multiplication by qty and roundTo(totalKg, 3) unchanged. isMassUnit/MassUnit in src/message.ts:1 remain valid in 2.0.0."
+        },
+        {
+          "severity": "low",
+          "file": "orders-worker/package.json",
+          "line": 13,
+          "note": "Range ^1.4.0 -> ^2.0.0 accepts the candidate; no test or dependency changes."
+        }
+      ]
+    },
+    {
+      "repo": "pricing-job",
+      "branch": "fix/S1-pricing-job",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "pricing-job/package.json",
+          "line": 13,
+          "note": "Range-only bump ^1.4.0 -> ^2.0.0; the repo only imports formatWeight (src/price-list.ts:1), which is unchanged in 2.0.0, so no code change is needed."
+        }
+      ]
+    },
+    {
+      "repo": "reports-scraper",
+      "branch": "fix/S1-reports-scraper",
+      "verdict": "approve",
+      "tests": "pass",
+      "findings": [
+        {
+          "severity": "low",
+          "file": "reports-scraper/package.json",
+          "line": 13,
+          "note": "Range-only bump ^1.2.0 -> ^2.0.0; the repo only uses formatWeight(kg, decimals) and roundTo (src/report.ts:1), both present since 1.2.0 and unchanged in 2.0.0."
+        }
+      ]
+    }
+  ],
+  "summary": "All four fix branches adopt @acme/units 2.0.0 correctly. Each declared range is ^2.0.0 and accepts the candidate, and no tracked file at HEAD in any repository still references the removed toKg. The two code changes (inventory-api src/items.ts:37, orders-worker src/handler.ts:17) map toKg(v, unit) to convert(v, { from: unit, to: 'kg' }) with the same argument order, a bit-identical kg value and the same RangeError behaviour. pricing-job and reports-scraper only need the range bump because they use unchanged exports. Each published fix diff matches git diff main...HEAD, the main commits match the harness manifest, and no branch touches tests, adds dependencies or makes unrelated edits. post-fix-verify.json reports pass with candidateInDeclaredRange true for all four (10, 3, 2 and 3 tests). Recommendation: approve all four."
+}

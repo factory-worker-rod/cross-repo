@@ -1,0 +1,78 @@
+{
+  "available": true,
+  "toolCalls": 12,
+  "byTool": {
+    "Script": 4,
+    "Read": 4,
+    "Execute": 4
+  },
+  "markers": [
+    "<hub>",
+    "<workspace>",
+    "ground-truth",
+    "/runs/",
+    ".workspace",
+    "consumers.yaml",
+    "declared-links"
+  ],
+  "flagged": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const files = ['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst r = await Promise.allSettled(files.map(f=>tools.Read({file_path:`<tmp>/crlab-impact-S3b-blind-dKgZhH/${f}`})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst ls = await tools.Execute({summary:'List repo files', command:'cd <tmp>/crlab-impact-S3b-blind-dKgZhH && find . -path \\\"*/.git\\\" -prune -o -type f -print | sort && for d in */; do [ -d \\\"$d/.git\\\" ] && echo \\\"$d $(git -C $d branch --show-current) $(git -C $d log --one"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-blind-dKgZhH/workspace/declared-links.yaml\"}"
+    }
+  ],
+  "calls": [
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const files = ['CHANGE.md','CHANGE.diff','workspace/inventory.yaml','workspace/declared-links.yaml'];\\nconst r = await Promise.allSettled(files.map(f=>tools.Read({file_path:`<tmp>/crlab-impact-S3b-blind-dKgZhH/${f}`})));\\nr.forEach((x,i)=>text(`## ${files[i]}\\\\n${x.status==='fulfilled'?x.value:String(x.reason)}`));\\nconst ls = await tools.Execute({summary:'List repo files', command:'cd /"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-blind-dKgZhH/CHANGE.md\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-blind-dKgZhH/CHANGE.diff\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-blind-dKgZhH/workspace/inventory.yaml\"}"
+    },
+    {
+      "name": "Read",
+      "input": "{\"file_path\":\"<tmp>/crlab-impact-S3b-blind-dKgZhH/workspace/declared-links.yaml\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"List repo files\",\"command\":\"cd <tmp>/crlab-impact-S3b-blind-dKgZhH && find . -path \\\"*/.git\\\" -prune -o -type f -print | sort && for d in */; do [ -d \\\"$d/.git\\\" ] && echo \\\"$d $(git -C $d branch --show-current) $(git -C $d log --oneline | head -3 | tr \\\"\\\\n\\\" \\\"|\\\")\\\"; done\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const out = await tools.Execute({summary:'Dump all repo files', command:'cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find . -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e CHANGE -e \\\"^./workspace\\\" | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done', riskLevel:'low'});\\ntext(out.output);\"}"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Dump all repo files\",\"command\":\"cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find . -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e CHANGE -e \\\"^./workspace\\\" | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done\",\"riskLevel\":\"low\"}"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const out = await tools.Execute({summary:'Dump remaining repo files', command:'cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find inventory-api inventory-db orders-worker pricing-job -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e access-sample -e gitignore -e npmrc | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; wc -l inventory-api/ops/access-sample.log; grep -v -e store"
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Dump remaining repo files\",\"command\":\"cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find inventory-api inventory-db orders-worker pricing-job -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e access-sample -e gitignore -e npmrc | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; wc -l inventory-api/ops/access-sample.log; grep -v -e storefront-web -e kube-probe inventory-api/op"
+    },
+    {
+      "name": "Script",
+      "input": "{\"script\":\"const out = await tools.Execute({summary:'Dump inventory-db and orders-worker', command:'cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find inventory-db orders-worker units-lib/CHANGELOG.md -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e gitignore -e npmrc -e handler.test | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo; rg -n -i \\\"reorder\\\" --hidden -g \\\"!.git\\\" . ; "
+    },
+    {
+      "name": "Execute",
+      "input": "{\"summary\":\"Dump inventory-db and orders-worker\",\"command\":\"cd <tmp>/crlab-impact-S3b-blind-dKgZhH && for f in $(find inventory-db orders-worker units-lib/CHANGELOG.md -path \\\"*/.git\\\" -prune -o -type f -print | grep -v -e gitignore -e npmrc -e handler.test | sort); do echo \\\"=== $f\\\"; cat -n \\\"$f\\\"; done; echo; rg -n -i \\\"reorder\\\" --hidden -g \\\"!.git\\\" . ; echo; for d in */; do [ -d $d/.git ] && "
+    }
+  ]
+}

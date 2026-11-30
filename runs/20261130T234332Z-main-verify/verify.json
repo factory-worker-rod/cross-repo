@@ -1,0 +1,133 @@
+{
+  "scenario": "main",
+  "title": "baseline: every repo on main",
+  "producer": null,
+  "branch": null,
+  "candidate": null,
+  "manifest": {
+    "scenario": null,
+    "repos": {
+      "units-lib": {
+        "main": "a200b38c98f51cf7cfb630028c95e7cf3ae447ae"
+      },
+      "inventory-api": {
+        "main": "b4ec9c8f53cabf9b7dfe3dd26ab8339143032ae0"
+      },
+      "inventory-db": {
+        "main": "31d4a08e2d5ae068f9ca118094df0f41d4302167"
+      },
+      "orders-worker": {
+        "main": "366f1babc39c19b6055f9f3f3e6e4607f998c471"
+      },
+      "pricing-job": {
+        "main": "80c464ac757b65d6d9ef1e7a74173917361eedc5"
+      },
+      "reports-scraper": {
+        "main": "38860ea4aca019ae00cdd66c8a375c8e0eda59e1"
+      }
+    }
+  },
+  "truthSha256": {
+    "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+    "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+    "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+    "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+  },
+  "workspace": "<workspace>",
+  "startedAt": "2026-11-30T23:43:32.185Z",
+  "durationMs": 75480,
+  "node": "v24.21.0",
+  "repos": [
+    {
+      "repo": "units-lib",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 288,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/units-lib.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-api",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 31288,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-api.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "inventory-db",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 17766,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/inventory-db.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "orders-worker",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 13752,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/orders-worker.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "pricing-job",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 260,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/pricing-job.log",
+      "expected": "pass",
+      "matchesTruth": true
+    },
+    {
+      "repo": "reports-scraper",
+      "role": "baseline",
+      "result": "pass",
+      "exitCode": 0,
+      "durationMs": 12071,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "failingTests": [],
+      "errors": [],
+      "log": "logs/reports-scraper.log",
+      "expected": "pass",
+      "matchesTruth": true
+    }
+  ],
+  "truthMatch": true
+}

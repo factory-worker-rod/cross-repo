@@ -1,0 +1,46 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9a192a6..4b09aa1 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,7 +7,7 @@ Node, no build step). Owned by the inventory team.
+ 
+ - `src/server.ts`: routes (`node:http`). The route list in README.md is the
+   public contract.
+-- `src/items.ts`: item and legacy stock reads (uses `toKg` and `StockStatus`
++- `src/items.ts`: item and legacy stock reads (uses `convert` and `StockStatus`
+   from `@acme/units`; reads `items` and `stock_level()` from inventory-db).
+ - `src/reservations.ts`: calls the `reserve_stock` SQL function.
+ - `src/db.ts`: opens PGlite and applies migrations from the inventory-db repo
+diff --git a/package.json b/package.json
+index 460d4d1..e66856c 100644
+--- a/package.json
++++ b/package.json
+@@ -10,7 +10,7 @@
+     "test": "node --test test/*.test.ts"
+   },
+   "dependencies": {
+-    "@acme/units": "^1.4.0",
++    "@acme/units": "^2.0.0",
+     "@electric-sql/pglite": "0.6.0"
+   },
+   "engines": {
+diff --git a/src/items.ts b/src/items.ts
+index 81305a7..b7c0a78 100644
+--- a/src/items.ts
++++ b/src/items.ts
+@@ -1,5 +1,5 @@
+ import type { PGlite } from '@electric-sql/pglite';
+-import { StockStatus, toKg, type MassUnit } from '@acme/units';
++import { convert, StockStatus, type MassUnit } from '@acme/units';
+ 
+ export interface Item {
+   sku: string;
+@@ -34,7 +34,7 @@ export async function getItem(db: PGlite, sku: string): Promise<Item | null> {
+   return {
+     sku: row.sku,
+     name: row.name,
+-    weightKg: toKg(Number(row.weight_value), row.weight_unit),
++    weightKg: convert(Number(row.weight_value), { from: row.weight_unit, to: 'kg' }),
+     onHand: row.on_hand,
+     reserved: row.reserved,
+     available: row.available,

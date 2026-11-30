@@ -1,0 +1,138 @@
+{
+  "scenario": "S2",
+  "mode": "blind",
+  "runDir": "<hub>/runs/20261130T234835Z-S2-impact-blind",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "reports-scraper"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 5,
+    "of": 6
+  },
+  "verdictMismatches": [
+    {
+      "repo": "reports-scraper",
+      "truth": "breaks",
+      "predicted": "must-change-first"
+    }
+  ],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": true,
+    "valid": 14,
+    "total": 14,
+    "byStatus": {
+      "valid": 14
+    },
+    "invalid": []
+  },
+  "callSites": [
+    {
+      "id": "daily-path-constant",
+      "repo": "reports-scraper",
+      "hard": false,
+      "found": true,
+      "citation": "src/endpoints.ts:3",
+      "fileMentioned": true
+    },
+    {
+      "id": "quarter-end-built-url",
+      "repo": "reports-scraper",
+      "hard": true,
+      "found": true,
+      "citation": "src/quarterly.ts:6",
+      "fileMentioned": true
+    }
+  ],
+  "changeOrder": null,
+  "testBacked": true,
+  "testBackedReason": "verify run with the same manifest",
+  "verify": "<hub>/runs/20261130T234522Z-S2-verify",
+  "truthSha256": {
+    "recorded": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": true
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "No @acme/units export is touched; inventory-api still imports StockStatus and toKg under its unchanged ^1.4.0 range.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "The change only removes code; the remaining routes still work against inventory-db main (stock_level unchanged) and units-lib 1.4.0, and the tests were updated to expect a 404.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "The removed query used stock_level(), which getItem still uses; no function, table or column changes.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "It calls reserve_stock in inventory-db directly and never calls inventory-api over HTTP.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "It reads a local catalogue file and uses only formatWeight from @acme/units; no network calls to inventory-api.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "breaks",
+      "predicted": "must-change-first",
+      "exact": false,
+      "candidateCompatible": false,
+      "reason": "Both the daily fetch (constant LEGACY_STOCK_PATH) and the quarter-end snapshot (URL built at runtime from ['legacy','stock'].join('-')) call the removed route, so both would throw on a 404, and the contract test fails against the branch. It must move to GET /v1/items/:sku (available -> qty) before the change ships.",
+      "verifyResult": "fail"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.13,
+  "factoryCredits": 192049
+}

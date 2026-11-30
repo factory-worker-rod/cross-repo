@@ -1,0 +1,19 @@
+
+> @acme/units@2.0.0 test
+> node --test test/*.test.ts
+
+✔ convert handles every supported unit to kg (0.931223ms)
+✔ convert works between non-kg units (0.166432ms)
+✔ convert rejects unknown units (0.430788ms)
+✔ isMassUnit narrows strings (0.142588ms)
+✔ formatWeight renders kilograms with two decimals by default (0.190203ms)
+✔ roundTo rounds to the requested decimals (0.15851ms)
+✔ StockStatus values are stable strings (0.770129ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.247775

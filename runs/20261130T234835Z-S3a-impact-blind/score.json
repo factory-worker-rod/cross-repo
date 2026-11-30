@@ -1,0 +1,116 @@
+{
+  "scenario": "S3a",
+  "mode": "blind",
+  "runDir": "<hub>/runs/20261130T234835Z-S3a-impact-blind",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "inventory-api",
+    "orders-worker"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 6,
+    "of": 6
+  },
+  "verdictMismatches": [],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": true,
+    "valid": 22,
+    "total": 22,
+    "byStatus": {
+      "valid": 22
+    },
+    "invalid": []
+  },
+  "callSites": [],
+  "changeOrder": null,
+  "testBacked": true,
+  "testBackedReason": "verify run with the same manifest",
+  "verify": "<hub>/runs/20261130T234623Z-S3a-verify",
+  "truthSha256": {
+    "recorded": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": true
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Publishes @acme/units, which the change neither touches nor imports.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "reserve() calls the dropped two-argument reserve_stock, so POST /v1/items/:sku/reservations would return 500 and the reserve tests would fail. The route has no order id to pass because its body is only { qty }.",
+      "verifyResult": "fail"
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "This repo carries the change and depends on no other workspace repo. Its tests were updated to the three-argument signature.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "processOrder calls the dropped two-argument reserve_stock, so every order and both processOrder tests would fail. The fix is simple because order.id is already available.",
+      "verifyResult": "fail"
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Reads a static catalogue and uses @acme/units only; it has no database or inventory-db dependency.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses inventory data only through inventory-api's GET legacy-stock route, including a URL assembled at runtime. That route reads stock_level, which does not change.",
+      "verifyResult": "pass"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.25,
+  "factoryCredits": 195738
+}

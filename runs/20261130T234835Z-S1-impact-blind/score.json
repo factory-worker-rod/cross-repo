@@ -1,0 +1,116 @@
+{
+  "scenario": "S1",
+  "mode": "blind",
+  "runDir": "<hub>/runs/20261130T234835Z-S1-impact-blind",
+  "positives": "verdict in {breaks, must-change-first}",
+  "verdictPrecision": 1,
+  "verdictRecall": 1,
+  "truePositives": [
+    "inventory-api",
+    "orders-worker"
+  ],
+  "falsePositives": [],
+  "misses": [],
+  "verdictAccuracy": {
+    "exact": 6,
+    "of": 6
+  },
+  "verdictMismatches": [],
+  "coverage": {
+    "expected": 6,
+    "entries": 6,
+    "missing": [],
+    "duplicates": [],
+    "unknown": [],
+    "invalidVerdicts": [],
+    "ok": true
+  },
+  "citations": {
+    "checked": true,
+    "valid": 21,
+    "total": 21,
+    "byStatus": {
+      "valid": 21
+    },
+    "invalid": []
+  },
+  "callSites": [],
+  "changeOrder": null,
+  "testBacked": true,
+  "testBackedReason": "verify run with the same manifest",
+  "verify": "<hub>/runs/20261130T234447Z-S1-verify",
+  "truthSha256": {
+    "recorded": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "current": {
+      "ground-truth/S1.yaml": "8ceaa19b86374d59a75aa7e6e609c387605de2fc3454dc2544ac05d4fc637995",
+      "ground-truth/S2.yaml": "354ead781123857974178033e28d4456435049109f9ef74529db499d3c22ec69",
+      "ground-truth/S3.yaml": "3a2052f3e20632aa7c72bcf2147046eb27d0dfa09e77cdc92b1716dfef04517c",
+      "ground-truth/call-sites.lines.yaml": "5d4c92c90306005b7ee6af15c06df94cefa10a32fd0f75632e5bdffc22045301"
+    },
+    "unchanged": true
+  },
+  "verdicts": [
+    {
+      "repo": "units-lib",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Carrier repo with no dependencies on other workspace repos; its own tests were updated to use convert instead of toKg.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "inventory-api",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "Imports and calls the removed toKg to compute weightKg for GET /v1/items/:sku; on 2.0.0 the module fails to load. Its range ^1.4.0 also excludes 2.0.0.",
+      "verifyResult": "fail"
+    },
+    {
+      "repo": "inventory-db",
+      "truth": "fine",
+      "predicted": "fine",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Does not depend on @acme/units; the weight_unit check constraint still matches the unchanged MassUnit values.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "orders-worker",
+      "truth": "breaks",
+      "predicted": "breaks",
+      "exact": true,
+      "candidateCompatible": false,
+      "reason": "Imports and calls the removed toKg to total shipping weight; on 2.0.0 handler.ts fails to load. Its range ^1.4.0 also excludes 2.0.0.",
+      "verifyResult": "fail"
+    },
+    {
+      "repo": "pricing-job",
+      "truth": "needs-version-bump",
+      "predicted": "needs-version-bump",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses only formatWeight, which is unchanged, but ^1.4.0 does not accept 2.0.0.",
+      "verifyResult": "pass"
+    },
+    {
+      "repo": "reports-scraper",
+      "truth": "needs-version-bump",
+      "predicted": "needs-version-bump",
+      "exact": true,
+      "candidateCompatible": true,
+      "reason": "Uses only formatWeight and roundTo, which are unchanged, but ^1.2.0 does not accept 2.0.0. Its contract test runs inventory-api source, so it fails transitively if inventory-api moves to 2.0.0 without migrating toKg.",
+      "verifyResult": "pass"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "minutes": 1.03,
+  "factoryCredits": 167301
+}
